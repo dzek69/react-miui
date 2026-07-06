@@ -9,7 +9,15 @@ interface ToasterProviderProps extends SonnerToasterProps {
     children?: React.ReactNode;
 }
 
-const ToasterProvider: React.FC<ToasterProviderProps> = ({ children, position = "bottom-center", ...rest }) => {
+type SwipeDirection = NonNullable<SonnerToasterProps["swipeDirections"]>[number];
+const DEFAULT_SWIPE_DIRECTIONS: SwipeDirection[] = ["left", "right", "bottom"];
+
+const ToasterProvider: React.FC<ToasterProviderProps> = ({
+    children,
+    position = "bottom-center",
+    swipeDirections = DEFAULT_SWIPE_DIRECTIONS,
+    ...rest
+}) => {
     const [body, setBody] = useState<HTMLElement | null>(null);
 
     useEffect(() => {
@@ -17,7 +25,7 @@ const ToasterProvider: React.FC<ToasterProviderProps> = ({ children, position = 
         setBody(document.body);
     }, []);
 
-    const toaster = <SonnerToaster position={position} {...rest} />;
+    const toaster = <SonnerToaster position={position} swipeDirections={swipeDirections} {...rest} />;
 
     return (
         <>

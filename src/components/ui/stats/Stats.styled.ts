@@ -1,10 +1,10 @@
 import { dimensionsPxToRem, fontPxToRem, styled } from "../../../theme";
 
 const StyledStats = styled("ul", {
-    "--stats-border": "1px solid rgba(255, 255, 255, .15)",
-    "--stats-bg": "rgba(255, 255, 255, .05)",
-    "--stats-value-color": "rgba(255, 255, 255, .9)",
-    "--stats-label-color": "rgba(255, 255, 255, .61)",
+    "--stats-border": "1px solid var(--colors-border)",
+    "--stats-bg": "color-mix(in srgb, var(--colors-text) 5%, transparent)",
+    "--stats-value-color": "var(--colors-text2)",
+    "--stats-label-color": "var(--colors-sub)",
 
     "display": "flex",
     "width": "100%",
@@ -17,6 +17,13 @@ const StyledStats = styled("ul", {
 
     "variants": {
         variant: {
+            auto: {},
+            light: {
+                "--stats-border": "1px solid rgba(255, 255, 255, .15)",
+                "--stats-bg": "rgba(255, 255, 255, .05)",
+                "--stats-value-color": "rgba(255, 255, 255, .9)",
+                "--stats-label-color": "rgba(255, 255, 255, .61)",
+            },
             dark: {
                 "--stats-border": "1px solid rgba(0, 0, 0, .15)",
                 "--stats-bg": "rgba(0, 0, 0, .05)",

@@ -3,6 +3,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [EZEZ Changelog](https://ezez.dev/guidelines/changelog/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [0.37.0] - 2026-07-06
+### Breaking
+- `Stats` variant defaults to `auto` now; previous default styling (lightening + light letters) must be forced with new `variant="light"`; `variant="dark"` (darkening + dark letters) works as before
+### Change
+- toaster has default `swipeDirections`: left, right, bottom
+### Dev
+- improved theming support for storybook
+
 ## [0.36.1] - 2026-06-17
 ### Fixed
 - broken types from `styled()` since 0.33.0

@@ -2,7 +2,7 @@ import React from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { styled } from "../../../theme";
+import { darkTheme, styled } from "../../../theme";
 import { Div } from "../../native";
 import {
     Stats,
@@ -11,17 +11,6 @@ import {
     StatsSeparatorSelector,
     StatsValueSelector,
 } from "./Stats";
-
-const meta: Meta<typeof Stats> = {
-    title: "UI/Stats",
-    component: Stats,
-    parameters: {
-        layout: "padded",
-    },
-    tags: ["autodocs"],
-};
-
-type Story = StoryObj<typeof Stats>;
 
 const sampleStats = [
     {
@@ -38,11 +27,69 @@ const sampleStats = [
     },
 ];
 
+const meta: Meta<typeof Stats> = {
+    title: "UI/Stats",
+    component: Stats,
+    parameters: {
+        layout: "padded",
+    },
+    tags: ["autodocs"],
+    args: {
+        stats: sampleStats,
+        variant: "auto",
+    },
+    argTypes: {
+        stats: {
+            control: "object",
+            description: "List of stats to display",
+        },
+        variant: {
+            control: "inline-radio",
+            options: ["auto", "light", "dark"],
+            description: "Color scheme: `auto` follows the app theme, "
+                + "`light`/`dark` force light/dark letters for custom backgrounds",
+        },
+    },
+};
+
+type Story = StoryObj<typeof Stats>;
+
 /**
- * Default usage of the Stats component with light styling on a colored background.
+ * Default usage — no wrappers, no background, no props besides the data.
+ * With the default `variant="auto"` the colors come from the current app theme,
+ * so this should look right in both light and dark themes.
  */
-const Default: Story = {
-    render: () => (
+const Unstyled: Story = {
+    render: (args) => <Stats {...args} />,
+};
+
+/**
+ * The same unstyled usage rendered inside the dark theme,
+ * to verify that `variant="auto"` follows the app theme.
+ */
+const UnstyledDarkTheme: Story = {
+    render: (args) => (
+        <Div
+            className={darkTheme.toString()}
+            css={{
+                background: "$background",
+                padding: "20px",
+            }}
+        >
+            <Stats {...args} />
+        </Div>
+    ),
+};
+
+/**
+ * Forced light styling (slight background lightening + light letters),
+ * for use on custom dark/colorful backgrounds regardless of the app theme.
+ */
+const ForcedLight: Story = {
+    args: {
+        variant: "light",
+    },
+    render: (args) => (
         <Div
             css={{
                 background: "$green1Darker",
@@ -51,16 +98,20 @@ const Default: Story = {
                 alignItems: "flex-end",
             }}
         >
-            <Stats stats={sampleStats} />
+            <Stats {...args} />
         </Div>
     ),
 };
 
 /**
- * Dark variant of the Stats component, designed to be used on light backgrounds.
+ * Forced dark styling (slight background darkening + dark letters),
+ * for use on custom light backgrounds regardless of the app theme.
  */
-const DarkVariant: Story = {
-    render: () => (
+const ForcedDark: Story = {
+    args: {
+        variant: "dark",
+    },
+    render: (args) => (
         <Div
             css={{
                 background: "$activeBg",
@@ -69,7 +120,7 @@ const DarkVariant: Story = {
                 alignItems: "flex-end",
             }}
         >
-            <Stats stats={sampleStats} variant={"dark"} />
+            <Stats {...args} />
         </Div>
     ),
 };
@@ -78,8 +129,8 @@ const DarkVariant: Story = {
  * Stats component with more items to demonstrate how spacing and separators adapt.
  */
 const WithMoreItems: Story = {
-    render: () => {
-        const moreStats = [
+    args: {
+        stats: [
             ...sampleStats,
             {
                 label: "Voltage",
@@ -89,21 +140,21 @@ const WithMoreItems: Story = {
                 label: "Capacity",
                 value: "5000 mAh",
             },
-        ];
-
-        return (
-            <Div
-                css={{
-                    background: "$green1Darker",
-                    height: "200px",
-                    display: "flex",
-                    alignItems: "flex-end",
-                }}
-            >
-                <Stats stats={moreStats} />
-            </Div>
-        );
+        ],
+        variant: "light",
     },
+    render: (args) => (
+        <Div
+            css={{
+                background: "$green1Darker",
+                height: "200px",
+                display: "flex",
+                alignItems: "flex-end",
+            }}
+        >
+            <Stats {...args} />
+        </Div>
+    ),
 };
 
 /**
@@ -148,7 +199,7 @@ const CustomStyledStats = styled(Stats, {
  * and interactive hover effects.
  */
 const CustomStyled: Story = {
-    render: () => (
+    render: (args) => (
         <div
             style={{
                 background: "#e8eaf6",
@@ -157,10 +208,10 @@ const CustomStyled: Story = {
                 alignItems: "flex-end",
             }}
         >
-            <CustomStyledStats stats={sampleStats} />
+            <CustomStyledStats stats={args.stats} />
         </div>
     ),
 };
 
-export { Default, DarkVariant, WithMoreItems, CustomStyled };
+export { Unstyled, UnstyledDarkTheme, ForcedLight, ForcedDark, WithMoreItems, CustomStyled };
 export default meta;
