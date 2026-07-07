@@ -1,34 +1,55 @@
-import { borderPxToRem, dimensionsPxToRem, pxToRem, styled } from "../../theme";
-import { errorCSS, focusCSS } from "./input/Input.css";
+import { dimensionsPxToRem, styled } from "../../theme";
+import { inputContainer, label as inputLabel, wrapper } from "./input/Input.css";
 
-const Select = styled("select", {
+const StyledSelectWrapper = styled("div", {
+    ...wrapper,
+    padding: 0,
+});
+
+const StyledSelectContainer = styled("div", inputContainer);
+
+const StyledSelect = styled("select", {
     "boxSizing": "border-box",
     "height": dimensionsPxToRem(103),
     "color": "$text",
     "display": "flex",
     "alignItems": "center",
     "width": "100%",
-    "background": "$background",
+    "flex": 1,
+    "background": "none",
     "fontFamily": "inherit",
-    "borderRadius": pxToRem(2),
     "padding": `0 ${dimensionsPxToRem(36)}`,
-    "border": `${borderPxToRem(1)} solid $border`,
+    "border": "none",
     "appearance": "auto",
 
-    "&:where(:disabled)": {
-        background: "$inputDisabledBg",
-        color: "$inputDisabledText",
-    },
-
-    "&:focus": focusCSS,
-
-    "variants": {
-        error: {
-            true: errorCSS,
-        },
+    "&:disabled, &[data-error=true]": {
+        color: "inherit",
     },
 });
 
+const StyledLabel = styled("label", inputLabel, {
+    left: dimensionsPxToRem(36),
+});
+
+// the select keeps its own horizontal padding (unlike Input, where the wrapper pads),
+// so prefix/suffix only need an outer margin — the inner gap comes from the select itself
+const StyledPrefix = styled("div", {
+    display: "flex",
+    color: "$text",
+    marginInlineStart: dimensionsPxToRem(36),
+});
+
+const StyledSuffix = styled("div", {
+    display: "flex",
+    color: "$text",
+    marginInlineEnd: dimensionsPxToRem(36),
+});
+
 export {
-    Select,
+    StyledSelectWrapper,
+    StyledSelectContainer,
+    StyledSelect,
+    StyledLabel,
+    StyledPrefix,
+    StyledSuffix,
 };

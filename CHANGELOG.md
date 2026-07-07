@@ -3,6 +3,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [EZEZ Changelog](https://ezez.dev/guidelines/changelog/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [0.38.0] - 2026-07-07
+### Changed
+- `Select` got `label` prop, to achieve consistency with `Input` and `TextArea`
+- `Select` tracks native validity now (highlights in red on e.g. `required` violation), same as `Input`
+- `Select` supports `prefix` and `suffix` now, same as `Input`; new `SelectContainerSelector`, `SelectPrefixSelector` and `SelectSuffixSelector` exports
+### Breaking
+- `Select` is a full component now (select wrapped in a styled container) instead of a bare styled `select`; `Select.toString()` returns the wrapper selector, new `SelectSelectSelector` and `SelectLabelSelector` exports are available
+### Fixed
+- floating label was clipping letter descenders (`y`, `g`, `j`...) in `Input`, `TextArea`, `Select` and `TimePicker`
+
 ## [0.37.0] - 2026-07-06
 ### Breaking
 - `Stats` variant defaults to `auto` now; previous default styling (lightening + light letters) must be forced with new `variant="light"`; `variant="dark"` (darkening + dark letters) works as before

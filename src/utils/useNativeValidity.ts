@@ -2,17 +2,19 @@ import { useCallback, useState } from "react";
 
 import type React from "react";
 
-interface UseNativeValidityResult {
+type ValidityElement = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+interface UseNativeValidityResult<E extends ValidityElement = HTMLInputElement> {
     /** Combined: the explicit `error` prop OR the input's native invalid state. Pass to your `error`/styling. */
     finalError: boolean;
     /** Re-checks validity. Call from your `onBlur`. */
-    onBlur: (e: React.FocusEvent<HTMLInputElement>) => void;
+    onBlur: (e: React.FocusEvent<E>) => void;
     /** Clears the invalid flag if the value just became valid. Call from your `onChange`. */
-    onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    onChange: (e: React.ChangeEvent<E>) => void;
     /** Fires when the form tries to submit an invalid value. Call from your `onInvalid`. */
     onInvalid: () => void;
     /** Clears the invalid flag if the input is currently valid. Useful after programmatic value changes. */
-    revalidate: (input: HTMLInputElement | null) => void;
+    revalidate: (input: E | null) => void;
 }
 
 /**
@@ -22,14 +24,16 @@ interface UseNativeValidityResult {
  *
  * Compose the returned handlers with your component's own `onBlur` / `onChange` / `onInvalid`.
  */
-const useNativeValidity = (error: boolean | undefined): UseNativeValidityResult => {
+const useNativeValidity = <E extends ValidityElement = HTMLInputElement>(
+    error: boolean | undefined,
+): UseNativeValidityResult<E> => {
     const [nativeInvalid, setNativeInvalid] = useState(false);
 
-    const onBlur = useCallback((e: React.FocusEvent<HTMLInputElement>) => {
+    const onBlur = useCallback((e: React.FocusEvent<E>) => {
         setNativeInvalid(!e.currentTarget.checkValidity());
     }, []);
 
-    const onChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const onChange = useCallback((e: React.ChangeEvent<E>) => {
         if (e.currentTarget.checkValidity()) {
             setNativeInvalid(false);
         }
@@ -39,7 +43,7 @@ const useNativeValidity = (error: boolean | undefined): UseNativeValidityResult 
         setNativeInvalid(true);
     }, []);
 
-    const revalidate = useCallback((input: HTMLInputElement | null) => {
+    const revalidate = useCallback((input: E | null) => {
         if (input?.checkValidity()) {
             setNativeInvalid(false);
         }

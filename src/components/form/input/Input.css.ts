@@ -90,7 +90,8 @@ const label = {
     top: "50%",
     transform: "translateY(-50%)",
     fontSize: fontPxToRem(25),
-    lineHeight: 1,
+    // tight line box + overflow: hidden (for ellipsis) would clip descenders (y, g, j...)
+    lineHeight: "normal",
 
     variants: {
         floating: {
