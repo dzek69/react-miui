@@ -19,3 +19,7 @@
 storybook-static
 
 /.claude/
+
+# panda css generated artifacts
+/src/styled-system/
+/src/panda.generated.css

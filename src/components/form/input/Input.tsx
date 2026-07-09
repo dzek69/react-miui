@@ -2,16 +2,10 @@ import React, { useCallback, useId, useRef, useState } from "react";
 
 import type { ObjectValue, Value } from "../../../types/form";
 
+import { cx } from "../../../styled-system/css";
+import { input as inputRecipe } from "../../../styled-system/recipes";
 import { useNativeValidity } from "../../../utils";
 import { Suggestions } from "../Suggestions";
-import {
-    StyledInput,
-    StyledInputContainer,
-    StyledLabel,
-    StyledPrefix,
-    StyledSuffix,
-    StyledWrapper,
-} from "./Input.styled";
 
 interface CustomProps<T extends string> {
     children?: never;
@@ -30,6 +24,17 @@ interface CustomProps<T extends string> {
 }
 
 type Props<T extends string> = Omit<React.InputHTMLAttributes<HTMLInputElement>, "prefix"> & CustomProps<T>;
+
+// slot classes are deterministic (`className` in Input.recipe.ts), which keeps
+// the selector exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    root: ".rm-input__root",
+    container: ".rm-input__container",
+    input: ".rm-input__input",
+    label: ".rm-input__label",
+    prefix: ".rm-input__prefix",
+    suffix: ".rm-input__suffix",
+};
 
 /**
  * Input component.
@@ -103,45 +108,48 @@ const InputInner = <T extends string>({ // eslint-disable-line max-lines-per-fun
         onChange?.(e);
     }, [isControlled, suggestions, onChange, onSuggestionMatch, validity]);
 
-    const prefixElem = prefix ? <StyledPrefix>{prefix}</StyledPrefix> : null;
-    const suffixElem = suffix ? <StyledSuffix>{suffix}</StyledSuffix> : null;
+    const floating = Boolean(label) && (pinnedLabel || focused || hasValue);
+
+    const classes = inputRecipe({
+        disabled: Boolean(props.disabled),
+        readOnly: Boolean(props.readOnly),
+        focused,
+        error: validity.finalError,
+        floating,
+    });
+
+    const prefixElem = prefix ? <div className={classes.prefix}>{prefix}</div> : null;
+    const suffixElem = suffix ? <div className={classes.suffix}>{suffix}</div> : null;
 
     const extraProps: { list?: string } = {};
     if (suggestions) {
         extraProps.list = suggestionsId;
     }
 
-    const floating = Boolean(label) && (pinnedLabel || focused || hasValue);
     const showPlaceholder = !label || floating;
     const effectivePlaceholder = showPlaceholder ? placeholder : undefined;
 
     const labelElem = label
         ? (
-            <StyledLabel
+            <label
+                className={classes.label}
                 htmlFor={inputId}
-                floating={floating}
-                error={validity.finalError}
             >
                 {label}
-            </StyledLabel>
+            </label>
         )
         : null;
 
     return (
-        <StyledWrapper
-            className={className}
-            focused={focused}
-            disabled={Boolean(props.disabled)}
-            readOnly={Boolean(props.readOnly)}
-            error={validity.finalError}
-        >
+        <div className={cx(classes.root, className)}>
             {prefixElem}
-            <StyledInputContainer>
+            <div className={classes.container}>
                 {labelElem}
-                <StyledInput
+                <input
                     ref={ref}
                     {...props}
                     {...extraProps}
+                    className={classes.input}
                     id={inputId}
                     placeholder={effectivePlaceholder}
                     onChange={handleChange}
@@ -152,25 +160,25 @@ const InputInner = <T extends string>({ // eslint-disable-line max-lines-per-fun
                     data-error={validity.finalError}
                 />
                 <Suggestions id={suggestionsId} suggestions={suggestions} />
-            </StyledInputContainer>
+            </div>
             {suffixElem}
-        </StyledWrapper>
+        </div>
     );
 };
 
 const InputRef = React.forwardRef(InputInner);
 InputRef.displayName = "Input";
-InputRef.toString = () => StyledWrapper.toString();
+InputRef.toString = () => SELECTORS.root;
 
 const Input = InputRef as <T extends string>(
     props: Props<T> & React.RefAttributes<HTMLInputElement>,
 ) => React.ReactElement;
 
-const InputContainerSelector = StyledInputContainer.toString();
-const InputLabelSelector = StyledLabel.toString();
-const InputInputSelector = StyledInput.toString();
-const InputPrefixSelector = StyledPrefix.toString();
-const InputSuffixSelector = StyledSuffix.toString();
+const InputContainerSelector = SELECTORS.container;
+const InputLabelSelector = SELECTORS.label;
+const InputInputSelector = SELECTORS.input;
+const InputPrefixSelector = SELECTORS.prefix;
+const InputSuffixSelector = SELECTORS.suffix;
 
 export {
     Input,

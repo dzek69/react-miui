@@ -3,6 +3,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [EZEZ Changelog](https://ezez.dev/guidelines/changelog/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [0.39.0-beta.1] - 2026-07-09
+### Breaking
+- setting up Panda.css or importing global css is now required
+### Dev
+- `Input` and `Toggle` components moved to Panda.css
+
 ## [0.38.0] - 2026-07-07
 ### Changed
 - `Select` got `label` prop, to achieve consistency with `Input` and `TextArea`

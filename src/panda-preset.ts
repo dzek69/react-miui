@@ -1,0 +1,56 @@
+import type { Preset } from "@pandacss/dev";
+
+import { inputRecipe } from "./components/form/input/Input.recipe";
+import { toggleRecipe } from "./components/form/Toggle.recipe";
+import { darkTheme, theme } from "./theme";
+
+// During the stitches -> panda migration the stitches theme stays the single source of truth;
+// tokens are derived from it so both systems emit identical values.
+const colors = Object.fromEntries(Object.entries(theme.colors).map(([name, token]) => {
+    // the cast makes TS think every token has a dark override; runtime-wise it may not
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+    const dark = darkTheme.colors[name as keyof typeof darkTheme.colors]?.value;
+    return [name, { value: dark ? { base: token.value, _dark: dark } : token.value }];
+}));
+
+/**
+ * Panda CSS preset for apps that run panda themselves.
+ *
+ * Usage (consumer's panda.config.ts):
+ * ```ts
+ * import reactMiuiPreset from "react-miui/panda-preset";
+ *
+ * export default defineConfig({
+ *     presets: ["@pandacss/preset-base", reactMiuiPreset],
+ *     jsxFramework: "react", // required for <Toggle>/<Input> usage tracking
+ *     // ...
+ * });
+ * ```
+ *
+ * Panda then emits css only for the react-miui components actually used in the app
+ * (recipes carry `jsx` hints), so `react-miui/panda.css` is not needed.
+ */
+const reactMiuiPreset = {
+    name: "react-miui",
+    theme: {
+        extend: {
+            semanticTokens: {
+                colors,
+            },
+            slotRecipes: {
+                toggle: toggleRecipe,
+                input: inputRecipe,
+            },
+        },
+    },
+    conditions: {
+        extend: {
+            dark: `.${darkTheme.className} &`,
+        },
+    },
+} satisfies Preset;
+
+export { reactMiuiPreset };
+// panda presets are conventionally default-exported (`presets: [reactMiuiPreset]` after a default import)
+// eslint-disable-next-line import/no-default-export
+export default reactMiuiPreset;

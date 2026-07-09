@@ -2,6 +2,8 @@ import React from "react";
 import type { Preview } from "@storybook/react";
 import {cssReset, darkTheme, injectGlobalStyles, ToasterProvider, TooltipProvider} from "../src";
 
+import "../src/panda.layers.css";
+
 // Theme class goes on <body> so portaled content (toasts, modals, drawers) is themed too.
 const ThemeSync = ({dark}: {dark: boolean}) => {
     React.useEffect(() => {

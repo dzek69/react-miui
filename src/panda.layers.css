@@ -1,0 +1,2 @@
+/* entry point for the panda postcss plugin — it replaces these directives with generated styles */
+@layer reset, base, tokens, recipes, utilities;

@@ -2,11 +2,11 @@ import React, { forwardRef, useCallback } from "react";
 
 import type { ChangeEvent } from "react";
 
-import { StyledContainer, StyledToggle } from "./Toggle.styled";
+import { cx } from "../../styled-system/css";
+import { toggle } from "../../styled-system/recipes";
 
-type ContainerProps = React.ComponentProps<typeof StyledContainer>;
-
-type ToggleProps = Partial<Pick<ContainerProps, "css" | "className">> & {
+type ToggleProps = {
+    className?: string;
     onChange: (newValue: boolean) => void;
     onContextMenu?: React.MouseEventHandler;
     /**
@@ -21,8 +21,15 @@ type ToggleProps = Partial<Pick<ContainerProps, "css" | "className">> & {
     value: boolean | null;
 };
 
+// slot classes are deterministic (`className` in Toggle.recipe.ts), which keeps
+// the selector exports plain strings instead of runtime-generated hashes
+const ROOT_SELECTOR = ".rm-toggle__root";
+const CONTROL_SELECTOR = ".rm-toggle__control";
+
 const Toggle = forwardRef<HTMLInputElement, ToggleProps>((props, ref) => {
-    const { onChange, onContextMenu, undeterminedClickValue, disabled, value, ...rest } = props;
+    const { onChange, onContextMenu, undeterminedClickValue, disabled, value, className } = props;
+
+    const classes = toggle({ disabled: Boolean(disabled) });
 
     const handleChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
         if (value == null) {
@@ -35,9 +42,8 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>((props, ref) => {
     }, [onChange, value, undeterminedClickValue]);
 
     return (
-        <StyledContainer
-            {...rest}
-            disabled={Boolean(disabled)}
+        <label
+            className={cx(classes.root, className)}
             onContextMenu={onContextMenu}
         >
             <input
@@ -49,15 +55,15 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>((props, ref) => {
                 onChange={handleChange}
                 ref={ref}
             />
-            <StyledToggle />
-        </StyledContainer>
+            <div className={classes.control} />
+        </label>
     );
 });
 
 Toggle.displayName = "Toggle";
-Toggle.toString = () => StyledContainer.toString();
+Toggle.toString = () => ROOT_SELECTOR;
 
-const ToggleStyledToggleSelector = StyledToggle.toString();
+const ToggleStyledToggleSelector = CONTROL_SELECTOR;
 
 export { Toggle, ToggleStyledToggleSelector };
 export type { ToggleProps };

@@ -10,6 +10,10 @@ const config = getEslintConfig({ react });
 
 // eslint-disable-next-line import/no-anonymous-default-export,import/no-default-export
 export default [
+    {
+        // panda css generated artifacts
+        ignores: ["src/styled-system/**", "src/panda.generated.css"],
+    },
     ...config,
     // disable import/no-default-export for story files:
     {
@@ -36,6 +40,7 @@ export default [
             "src/**/*.styled.*",
             "src/**/*.css.*",
             "src/*.css.*",
+            "src/**/*.recipe.*",
         ],
         rules: {
             "@typescript-eslint/no-magic-numbers": "off",

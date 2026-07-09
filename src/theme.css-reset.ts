@@ -126,8 +126,13 @@ small {
 
 /**
  * Default global CSS styles.
+ *
+ * Wrapped in `@layer reset` so it stays below the panda-generated layers
+ * (`@layer reset, base, tokens, recipes, utilities`) — un-layered styles always win
+ * over layered ones, so an un-layered `all: unset` would erase panda-styled components.
+ * Stitches-based styles are un-layered and unaffected.
  */
-const cssReset = theNewCssReset + "\n" + cssTweaks;
+const cssReset = `@layer reset {\n${theNewCssReset}\n${cssTweaks}\n}`;
 
 export {
     cssReset,
