@@ -1,6 +1,6 @@
 import fs from "fs/promises";
 
-import { copyPandaArtifacts, run, vendorStitchesTypes } from "./utils.mjs";
+import { copyPandaArtifacts, run } from "./utils.mjs";
 
 const contents = `{"type": "commonjs"}`;
 
@@ -12,7 +12,6 @@ const contents = `{"type": "commonjs"}`;
 
     console.info("Resolved TypeScript import paths");
 
-    await vendorStitchesTypes("./dist");
     await copyPandaArtifacts("./dist", { cjs: true });
 
     console.info("[CJS compile post-processing ended]");

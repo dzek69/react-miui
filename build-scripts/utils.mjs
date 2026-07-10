@@ -18,57 +18,9 @@ const run = (command, args) => {
         });
 
         cmd.on("error", () => {
-            reject(new Error(`Can't start program`));
+            reject(new Error("Can't start program"));
         });
     });
-};
-
-const STITCHES_TYPES_SOURCE = "node_modules/@stitches/react/types";
-const VENDOR_DIR_NAME = "stitches-types";
-const DEEP_IMPORT_RE = /(["'])@stitches\/react\/types\/([^"']+)\1/g;
-
-/**
- * Emitted declarations reference `@stitches/react/types/*` deep paths, but stitches' `exports` map only exposes
- * `.` and `./global`, so consumers on `moduleResolution: "bundler"` / `node16` can't resolve them (types degrade
- * to `any`/error). Ship a copy of stitches' type files (with our pnpm patch applied) inside the output and
- * rewrite the deep imports to relative paths, making the declarations self-contained.
- */
-const vendorStitchesTypes = async (outDir) => {
-    const vendorDir = path.join(outDir, VENDOR_DIR_NAME);
-    await fs.mkdir(vendorDir, { recursive: true });
-    const typeFiles = (await fs.readdir(STITCHES_TYPES_SOURCE)).filter((file) => file.endsWith(".d.ts"));
-    await Promise.all(typeFiles.map((file) => {
-        return fs.copyFile(path.join(STITCHES_TYPES_SOURCE, file), path.join(vendorDir, file));
-    }));
-
-    const rewriteDir = async (dir) => {
-        const entries = await fs.readdir(dir, { withFileTypes: true });
-        let count = 0;
-        for (const entry of entries) {
-            const entryPath = path.join(dir, entry.name);
-            if (entry.isDirectory()) {
-                if (entryPath === vendorDir) { continue; }
-                count += await rewriteDir(entryPath);
-                continue;
-            }
-            if (!entry.name.endsWith(".d.ts")) { continue; }
-            const source = await fs.readFile(entryPath, "utf8");
-            const rewritten = source.replace(DEEP_IMPORT_RE, (match, quote, subpath) => {
-                let relative = path.relative(path.dirname(entryPath), path.join(vendorDir, subpath));
-                relative = relative.split(path.sep).join("/");
-                if (!relative.startsWith(".")) { relative = "./" + relative; }
-                return quote + relative + quote;
-            });
-            if (rewritten !== source) {
-                await fs.writeFile(entryPath, rewritten);
-                count++;
-            }
-        }
-        return count;
-    };
-
-    const changed = await rewriteDir(outDir);
-    console.info(`Vendored stitches types into ${vendorDir}, rewrote deep imports in ${changed} file(s)`);
 };
 
 /**
@@ -111,6 +63,5 @@ const copyPandaArtifacts = async (outDir, { cjs = false } = {}) => {
 
 export {
     run,
-    vendorStitchesTypes,
     copyPandaArtifacts,
-}
+};
