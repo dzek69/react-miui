@@ -27,8 +27,10 @@ const colors = Object.fromEntries(Object.entries(theme.colors).map(([name, token
  * });
  * ```
  *
- * Panda then emits css only for the react-miui components actually used in the app
- * (recipes carry `jsx` hints), so `react-miui/panda.css` is not needed.
+ * Panda then emits the react-miui recipes' css itself, so `react-miui/panda.css` is not
+ * needed. Recipes carry `staticCss: ["*"]` — their variants are runtime-driven inside the
+ * library and can't be statically extracted from consumer code, so all of them are always
+ * generated.
  */
 const reactMiuiPreset = {
     name: "react-miui",

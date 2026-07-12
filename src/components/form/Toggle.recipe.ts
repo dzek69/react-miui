@@ -12,6 +12,9 @@ const toggleRecipe = {
     className: "rm-toggle",
     // lets a consumer's panda extract this recipe's css when it sees <Toggle> in their code
     jsx: ["Toggle"],
+    // the `disabled` variant is applied at runtime inside the library, never as a jsx prop
+    // in consumer code, so consumer-side panda can't statically extract it — force generating it
+    staticCss: ["*"],
     slots: ["root", "control"],
     base: {
         control: {

@@ -9,6 +9,10 @@ const inputRecipe = {
     className: "rm-input",
     // lets a consumer's panda extract this recipe's css when it sees <Input> in their code
     jsx: ["Input"],
+    // variants (floating, focused, error...) are applied at runtime inside the library,
+    // never as jsx props in consumer code, so consumer-side panda can't statically extract
+    // them — force generating all of them
+    staticCss: ["*"],
     slots: ["root", "container", "input", "label", "prefix", "suffix"],
     base: {
         root: {
