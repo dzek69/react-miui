@@ -2,15 +2,9 @@ import React, { forwardRef, useCallback, useEffect, useId, useState } from "reac
 
 import { useForwardedRef } from "@bedrock-layout/use-forwarded-ref";
 
+import { cx } from "../../styled-system/css";
+import { select as selectRecipe } from "../../styled-system/recipes";
 import { useNativeValidity } from "../../utils";
-import {
-    StyledLabel,
-    StyledPrefix,
-    StyledSelect,
-    StyledSelectContainer,
-    StyledSelectWrapper,
-    StyledSuffix,
-} from "./Select.styled";
 
 interface CustomProps {
     error?: boolean;
@@ -26,6 +20,17 @@ interface CustomProps {
 }
 
 type SelectProps = Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "prefix"> & CustomProps;
+
+// slot classes are deterministic (`className` in Select.recipe.ts), which keeps
+// the selector exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    root: ".rm-select__root",
+    container: ".rm-select__container",
+    select: ".rm-select__select",
+    label: ".rm-select__label",
+    prefix: ".rm-select__prefix",
+    suffix: ".rm-select__suffix",
+};
 
 const hasNonEmptyValue = (value: SelectProps["value"]): boolean => {
     if (Array.isArray(value)) {
@@ -89,34 +94,36 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(({
 
     const floating = Boolean(label) && (pinnedLabel || focused || hasValue);
 
-    const prefixElem = prefix ? <StyledPrefix>{prefix}</StyledPrefix> : null;
-    const suffixElem = suffix ? <StyledSuffix>{suffix}</StyledSuffix> : null;
+    const classes = selectRecipe({
+        disabled: Boolean(props.disabled),
+        focused,
+        error: validity.finalError,
+        floating,
+    });
+
+    const prefixElem = prefix ? <div className={classes.prefix}>{prefix}</div> : null;
+    const suffixElem = suffix ? <div className={classes.suffix}>{suffix}</div> : null;
 
     const labelElem = label
         ? (
-            <StyledLabel
+            <label
+                className={classes.label}
                 htmlFor={selectId}
-                floating={floating}
-                error={validity.finalError}
             >
                 {label}
-            </StyledLabel>
+            </label>
         )
         : null;
 
     return (
-        <StyledSelectWrapper
-            className={className}
-            focused={focused}
-            disabled={Boolean(props.disabled)}
-            error={validity.finalError}
-        >
+        <div className={cx(classes.root, className)}>
             {prefixElem}
-            <StyledSelectContainer>
+            <div className={classes.container}>
                 {labelElem}
-                <StyledSelect
+                <select
                     {...props}
                     ref={selectRef}
+                    className={classes.select}
                     id={selectId}
                     onChange={handleChange}
                     onFocus={handleFocus}
@@ -125,21 +132,21 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(({
                     data-error={validity.finalError}
                 >
                     {children}
-                </StyledSelect>
-            </StyledSelectContainer>
+                </select>
+            </div>
             {suffixElem}
-        </StyledSelectWrapper>
+        </div>
     );
 });
 
 Select.displayName = "Select";
-Select.toString = () => StyledSelectWrapper.toString();
+Select.toString = () => SELECTORS.root;
 
-const SelectContainerSelector = StyledSelectContainer.toString();
-const SelectLabelSelector = StyledLabel.toString();
-const SelectSelectSelector = StyledSelect.toString();
-const SelectPrefixSelector = StyledPrefix.toString();
-const SelectSuffixSelector = StyledSuffix.toString();
+const SelectContainerSelector = SELECTORS.container;
+const SelectLabelSelector = SELECTORS.label;
+const SelectSelectSelector = SELECTORS.select;
+const SelectPrefixSelector = SELECTORS.prefix;
+const SelectSuffixSelector = SELECTORS.suffix;
 
 export {
     Select,
