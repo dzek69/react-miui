@@ -1,6 +1,7 @@
 import React, { forwardRef, useCallback, useId, useState } from "react";
 
-import { StyledLabel, StyledTextArea, StyledTextAreaWrapper } from "./TextArea.styled";
+import { cx } from "../../../styled-system/css";
+import { textarea as textAreaRecipe } from "../../../styled-system/recipes";
 
 interface Props {
     children?: never;
@@ -15,6 +16,14 @@ interface Props {
 }
 
 type TextAreaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & Props;
+
+// slot classes are deterministic (`className` in TextArea.recipe.ts), which keeps
+// the selector exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    root: ".rm-textarea__root",
+    textarea: ".rm-textarea__textarea",
+    label: ".rm-textarea__label",
+};
 
 // eslint-disable-next-line max-lines-per-function
 const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(({
@@ -59,30 +68,32 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(({
     const showPlaceholder = !label || floating;
     const effectivePlaceholder = showPlaceholder ? placeholder : undefined;
 
+    const classes = textAreaRecipe({
+        disabled: Boolean(props.disabled),
+        readOnly: Boolean(props.readOnly),
+        focused,
+        error: Boolean(error),
+        floating,
+    });
+
     const labelElem = label
         ? (
-            <StyledLabel
+            <label
+                className={classes.label}
                 htmlFor={inputId}
-                floating={floating}
-                error={Boolean(error)}
             >
                 {label}
-            </StyledLabel>
+            </label>
         )
         : null;
 
     return (
-        <StyledTextAreaWrapper
-            className={className}
-            focused={focused}
-            disabled={Boolean(props.disabled)}
-            readOnly={Boolean(props.readOnly)}
-            error={Boolean(error)}
-        >
+        <div className={cx(classes.root, className)}>
             {labelElem}
-            <StyledTextArea
+            <textarea
                 {...props}
                 ref={ref}
+                className={classes.textarea}
                 id={inputId}
                 placeholder={effectivePlaceholder}
                 onFocus={handleFocus}
@@ -90,16 +101,16 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(({
                 onChange={handleChange}
                 data-error={Boolean(error)}
             />
-        </StyledTextAreaWrapper>
+        </div>
     );
 });
 
 TextArea.displayName = "TextArea";
-TextArea.toString = () => StyledTextAreaWrapper.toString();
+TextArea.toString = () => SELECTORS.root;
 
-const TextAreaWrapperSelector = StyledTextAreaWrapper.toString();
-const TextAreaTextAreaSelector = StyledTextArea.toString();
-const TextAreaLabelSelector = StyledLabel.toString();
+const TextAreaWrapperSelector = SELECTORS.root;
+const TextAreaTextAreaSelector = SELECTORS.textarea;
+const TextAreaLabelSelector = SELECTORS.label;
 
 export {
     TextArea,

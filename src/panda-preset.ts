@@ -1,6 +1,7 @@
 import type { Preset } from "@pandacss/dev";
 
 import { inputRecipe } from "./components/form/input/Input.recipe";
+import { textAreaRecipe } from "./components/form/textarea/TextArea.recipe";
 import { toggleRecipe } from "./components/form/Toggle.recipe";
 import { darkTheme, theme } from "./theme";
 
@@ -42,6 +43,7 @@ const reactMiuiPreset = {
             slotRecipes: {
                 toggle: toggleRecipe,
                 input: inputRecipe,
+                textarea: textAreaRecipe,
             },
         },
     },

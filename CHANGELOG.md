@@ -3,6 +3,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [EZEZ Changelog](https://ezez.dev/guidelines/changelog/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [UNRELEASED]
+### Dev
+- `Textarea` moved to Panda.css
+
 ## [0.39.0-beta.3] - 2026-07-09
 ### Breaking
 - setting up Panda.css or importing global css is now required
