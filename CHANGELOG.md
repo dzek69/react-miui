@@ -5,7 +5,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [UNRELEASED]
 ### Dev
-- `Textarea`, `Select` moved to Panda.css
+- `Textarea`, `Select`, `TimePicker` moved to Panda.css
 
 ## [0.39.0-beta.3] - 2026-07-09
 ### Breaking

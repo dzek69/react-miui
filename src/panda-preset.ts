@@ -3,6 +3,7 @@ import type { Preset } from "@pandacss/dev";
 import { inputRecipe } from "./components/form/input/Input.recipe";
 import { selectRecipe } from "./components/form/Select.recipe";
 import { textAreaRecipe } from "./components/form/textarea/TextArea.recipe";
+import { timePickerRecipe } from "./components/form/timepicker/TimePicker.recipe";
 import { toggleRecipe } from "./components/form/Toggle.recipe";
 import { darkTheme, theme } from "./theme";
 
@@ -46,6 +47,7 @@ const reactMiuiPreset = {
                 input: inputRecipe,
                 textarea: textAreaRecipe,
                 select: selectRecipe,
+                timepicker: timePickerRecipe,
             },
         },
     },

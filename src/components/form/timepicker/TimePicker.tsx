@@ -8,18 +8,10 @@ import React, {
 
 import { useForwardedRef } from "@bedrock-layout/use-forwarded-ref";
 
+import { cx } from "../../../styled-system/css";
+import { input as inputRecipe, timepicker as timePickerRecipe } from "../../../styled-system/recipes";
 import { useNativeValidity } from "../../../utils/useNativeValidity";
 import { Clock } from "../../icons/Clock";
-import {
-    StyledInputContainer,
-    StyledLabel,
-    StyledSuffix,
-    StyledWrapper,
-} from "../input/Input.styled";
-import {
-    StyledSuffixButton,
-    StyledTimeInput,
-} from "./TimePicker.styled";
 import { TimePickerModal } from "./TimePickerModal";
 
 const PATTERN_HHMM = "(?:[01]\\d|2[0-3]):[0-5]\\d";
@@ -147,32 +139,35 @@ const TimePickerInner = ({
     const maxLength = withSeconds ? MAX_LEN_HHMMSS : MAX_LEN_HHMM;
     const finalError = validity.finalError;
 
+    const inputClasses = inputRecipe({
+        disabled: Boolean(disabled),
+        readOnly: Boolean(readOnly),
+        focused,
+        error: finalError,
+        floating,
+    });
+    const classes = timePickerRecipe();
+
     const labelElem = label
         ? (
-            <StyledLabel
+            <label
+                className={inputClasses.label}
                 htmlFor={inputId}
-                floating={floating}
-                error={finalError}
             >
                 {label}
-            </StyledLabel>
+            </label>
         )
         : null;
 
     return (
         <>
-            <StyledWrapper
-                className={className}
-                focused={focused}
-                disabled={Boolean(disabled)}
-                readOnly={Boolean(readOnly)}
-                error={finalError}
-            >
-                <StyledInputContainer>
+            <div className={cx(inputClasses.root, className)}>
+                <div className={inputClasses.container}>
                     {labelElem}
-                    <StyledTimeInput
+                    <input
                         ref={inputRef}
                         {...rest}
+                        className={cx(inputClasses.input, classes.timeInput)}
                         id={inputId}
                         type={"text"}
                         inputMode={"numeric"}
@@ -189,18 +184,19 @@ const TimePickerInner = ({
                         onInvalid={validity.onInvalid}
                         data-error={finalError}
                     />
-                </StyledInputContainer>
-                <StyledSuffix>
-                    <StyledSuffixButton
+                </div>
+                <div className={inputClasses.suffix}>
+                    <button
+                        className={classes.suffixButton}
                         type={"button"}
                         onClick={openModal}
                         disabled={disabled}
                         aria-label={"Open time picker"}
                     >
                         <Clock />
-                    </StyledSuffixButton>
-                </StyledSuffix>
-            </StyledWrapper>
+                    </button>
+                </div>
+            </div>
             <TimePickerModal
                 isOpen={modalOpen}
                 initialValue={currentValue}
@@ -220,7 +216,9 @@ const TimePickerInner = ({
 
 const TimePickerRef = forwardRef(TimePickerInner);
 TimePickerRef.displayName = "TimePicker";
-TimePickerRef.toString = () => StyledWrapper.toString();
+// the field shares Input's root slot, same as before the panda migration
+// TODO should have it's own?
+TimePickerRef.toString = () => ".rm-input__root";
 
 const TimePicker = TimePickerRef;
 

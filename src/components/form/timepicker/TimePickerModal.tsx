@@ -1,12 +1,8 @@
 import React, { useCallback, useEffect, useState } from "react";
 
+import { timepicker as timePickerRecipe } from "../../../styled-system/recipes";
 import { Modal } from "../../ui/modal/Modal";
 import { ModalButtons } from "../../ui/modal/ModalButtons";
-import {
-    StyledWheelHighlight,
-    StyledWheelsContainer,
-    StyledWheelSeparator,
-} from "./TimePicker.styled";
 import { padTwo, parseTimeText } from "./utils";
 import { Wheel } from "./Wheel";
 
@@ -43,6 +39,7 @@ const TimePickerModal = ({
     onClose,
     onConfirm,
 }: Props) => {
+    const classes = timePickerRecipe();
     const [draftHours, setDraftHours] = useState(0);
     const [draftMinutes, setDraftMinutes] = useState(0);
     const [draftSeconds, setDraftSeconds] = useState(0);
@@ -79,7 +76,7 @@ const TimePickerModal = ({
             onClose={onClose}
             title={title}
         >
-            <StyledWheelsContainer onKeyDown={handleWheelsKeyDown}>
+            <div className={classes.wheelsContainer} onKeyDown={handleWheelsKeyDown}>
                 <Wheel
                     count={24}
                     step={1}
@@ -88,7 +85,7 @@ const TimePickerModal = ({
                     ariaLabel={"Hours"}
                     autoFocus={true}
                 />
-                <StyledWheelSeparator>{":"}</StyledWheelSeparator>
+                <div className={classes.wheelSeparator}>{":"}</div>
                 <Wheel
                     count={60}
                     step={minuteStep}
@@ -99,7 +96,7 @@ const TimePickerModal = ({
                 {withSeconds
                     ? (
                         <>
-                            <StyledWheelSeparator>{":"}</StyledWheelSeparator>
+                            <div className={classes.wheelSeparator}>{":"}</div>
                             <Wheel
                                 count={60}
                                 step={secondStep}
@@ -110,8 +107,8 @@ const TimePickerModal = ({
                         </>
                     )
                     : null}
-                <StyledWheelHighlight aria-hidden={true} />
-            </StyledWheelsContainer>
+                <div className={classes.wheelHighlight} aria-hidden={true} />
+            </div>
             <ModalButtons>
                 <ModalButtons.Button onClick={onClose}>
                     {cancelLabel}

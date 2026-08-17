@@ -1,12 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 
-import {
-    StyledWheelFocusRing,
-    StyledWheelItem,
-    StyledWheelPadder,
-    StyledWheelViewport,
-    StyledWheelWrapper,
-} from "./TimePicker.styled";
+import { timepicker as timePickerRecipe } from "../../../styled-system/recipes";
 import { padTwo } from "./utils";
 
 interface Props {
@@ -21,6 +15,7 @@ interface Props {
 const PAGE_JUMP = 3;
 
 const Wheel = ({ count, step, value, onChange, ariaLabel, autoFocus = false }: Props) => {
+    const classes = timePickerRecipe();
     const viewportRef = useRef<HTMLDivElement>(null);
     const itemRef = useRef<HTMLDivElement>(null);
     const itemHeightRef = useRef<number>(0);
@@ -169,15 +164,16 @@ const Wheel = ({ count, step, value, onChange, ariaLabel, autoFocus = false }: P
     for (let i = 0; i < items; i++) {
         const v = i * step;
         itemElems.push(
-            <StyledWheelItem key={i} ref={i === 0 ? itemRef : undefined}>
+            <div className={classes.wheelItem} key={i} ref={i === 0 ? itemRef : undefined}>
                 {padTwo(v)}
-            </StyledWheelItem>,
+            </div>,
         );
     }
 
     return (
-        <StyledWheelWrapper>
-            <StyledWheelViewport
+        <div className={classes.wheelWrapper}>
+            <div
+                className={classes.wheelViewport}
                 ref={viewportRef}
                 onScroll={handleScroll}
                 onKeyDown={handleKeyDown}
@@ -189,12 +185,12 @@ const Wheel = ({ count, step, value, onChange, ariaLabel, autoFocus = false }: P
                 aria-valuetext={padTwo(value)}
                 tabIndex={0}
             >
-                <StyledWheelPadder />
+                <div className={classes.wheelPadder} />
                 {itemElems}
-                <StyledWheelPadder />
-            </StyledWheelViewport>
-            <StyledWheelFocusRing aria-hidden={true} />
-        </StyledWheelWrapper>
+                <div className={classes.wheelPadder} />
+            </div>
+            <div className={classes.wheelFocusRing} aria-hidden={true} />
+        </div>
     );
 };
 
