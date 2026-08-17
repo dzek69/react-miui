@@ -4,6 +4,9 @@ The format is based on [EZEZ Changelog](https://ezez.dev/guidelines/changelog/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [UNRELEASED]
+### Fixed
+- `TimePicker` with `withSeconds` no longer overflows
+- `TimePicker` wheels keep the touch momentum of a flick
 ### Dev
 - `Textarea`, `Select`, `TimePicker` moved to Panda.css
 

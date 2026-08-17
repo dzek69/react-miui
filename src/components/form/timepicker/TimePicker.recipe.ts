@@ -4,6 +4,7 @@ import { borderPxToRem, dimensionsPxToRem, fontPxToRem } from "../../../theme";
 
 const ITEM_HEIGHT_PX = 200;
 const VISIBLE_ITEMS = 5;
+const WHEEL_MAX_WIDTH_PX = 360;
 
 // 1:1 port of TimePicker.css.ts + TimePicker.styled.ts
 // the wrapper/container/label/suffix around the text field come from the `input` recipe,
@@ -56,17 +57,24 @@ const timePickerRecipe = {
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            gap: dimensionsPxToRem(36),
+            // small gap so three wheels + separators still fit a phone-width modal
+            gap: dimensionsPxToRem(12),
             position: "relative",
+            width: "100%",
         },
         wheelWrapper: {
+            // wheels share whatever the modal leaves them (never wider than WHEEL_MAX_WIDTH_PX),
+            // so the seconds variant fits instead of overflowing
             position: "relative",
             display: "flex",
+            flex: "1 1 0",
+            minWidth: 0,
+            maxWidth: dimensionsPxToRem(WHEEL_MAX_WIDTH_PX),
         },
         wheelViewport: {
             "position": "relative",
             "height": dimensionsPxToRem(ITEM_HEIGHT_PX * VISIBLE_ITEMS),
-            "width": dimensionsPxToRem(360),
+            "width": "100%",
             "overflowY": "scroll",
             "scrollSnapType": "y mandatory",
             "scrollbarWidth": "none",
@@ -94,7 +102,9 @@ const timePickerRecipe = {
             alignItems: "center",
             justifyContent: "center",
             scrollSnapAlign: "center",
-            scrollSnapStop: "always",
+            // deliberately not `scroll-snap-stop: always` — that forces a flick to stop at the
+            // very next item, which kills touch momentum (the wheel has to coast across items)
+            scrollSnapStop: "normal",
             fontSize: fontPxToRem(80),
             fontVariantNumeric: "tabular-nums",
             color: "{colors.text}",

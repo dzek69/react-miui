@@ -22,6 +22,8 @@ const Wheel = ({ count, step, value, onChange, ariaLabel, autoFocus = false }: P
     const scrollRafRef = useRef<number | null>(null);
     const valueRef = useRef(value);
     valueRef.current = value;
+    // last value this wheel reported through onChange — see the sync effect below
+    const lastReportedRef = useRef<number | null>(null);
 
     const items = Math.ceil(count / step);
     const lastValue = (items - 1) * step;
@@ -80,6 +82,12 @@ const Wheel = ({ count, step, value, onChange, ariaLabel, autoFocus = false }: P
     }, [scrollToValue]);
 
     useEffect(() => {
+        // a value the wheel itself just reported must not be "corrected" here: mid-flick the
+        // viewport has already coasted past it, so scrolling back would abort the momentum
+        // and drop the wheel on the item the flick had barely passed
+        if (lastReportedRef.current === value) {
+            return;
+        }
         const vp = viewportRef.current;
         const h = itemHeightRef.current;
         if (!vp || h === 0) {
@@ -111,6 +119,7 @@ const Wheel = ({ count, step, value, onChange, ariaLabel, autoFocus = false }: P
             const clamped = Math.max(0, Math.min(items - 1, rawIdx));
             const newValue = clamped * step;
             if (newValue !== valueRef.current) {
+                lastReportedRef.current = newValue;
                 onChange(newValue);
             }
         });
