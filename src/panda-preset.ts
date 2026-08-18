@@ -12,6 +12,7 @@ import { toggleRecipe } from "./components/form/Toggle.recipe";
 import { cardRecipe } from "./components/layout/card/Card.recipe";
 import { headerRecipe } from "./components/layout/header/Header.recipe";
 import { headerIconActionRecipe } from "./components/layout/header/HeaderIconAction.recipe";
+import { stickyHeaderRecipe } from "./components/layout/header/StickyHeader.recipe";
 import { darkTheme, theme } from "./theme";
 
 // During the stitches -> panda migration the stitches theme stays the single source of truth;
@@ -69,6 +70,7 @@ const reactMiuiPreset = {
                 card: cardRecipe,
                 header: headerRecipe,
                 headericonaction: headerIconActionRecipe,
+                stickyheader: stickyHeaderRecipe,
             },
         },
     },

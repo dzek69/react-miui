@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `Header` no longer accepts the stitches `css` prop nor the `as` prop and cannot be wrapped in `styled()` — use `className` (e.g. panda's `css()`)
 - `HeaderBeforeSelector` and `HeaderAfterSelector` are two different selectors now; stitches deduplicated the identical style definitions, so both used to return the very same class
 - `HeaderIconAction` cannot be wrapped in `styled()` — use `className` (e.g. panda's `css()`)
+- `StickyHeader.Content` is a regular component now instead of a bare styled `div`; it no longer accepts the stitches `css` prop and cannot be wrapped in `styled()` — use `className` (e.g. panda's `css()`)
 ### Fixed
 - `Choice` no longer accepts the `variant` prop; it did not applied any style, use the `wide` and `unaligned` props instead
 - `Checkbox` checked + disabled has its own (darker) background now, the rule for it never matched
@@ -20,8 +21,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `TimePicker` wheels keep the touch momentum of a flick
 - `Header` applies its `background-clip: padding-box` now; the `background` shorthand used to reset it back to `border-box` (no visible difference with the default opaque border)
 - `HeaderIconAction` renders its button with `type="button"`, so it no longer submits a surrounding form
+- `StickyHeader` stories not actually sticking
 ### Dev
-- `Textarea`, `Select`, `TimePicker`, `Checkbox`, `Choice`, `ColorPicker`, `Label`, `Card`, `Header`, `HeaderIconAction` moved to Panda.css
+- `Textarea`, `Select`, `TimePicker`, `Checkbox`, `Choice`, `ColorPicker`, `Label`, `Card`, `Header`, `HeaderIconAction`, `StickyHeader` moved to Panda.css
 - new `Header` story showing the automatic `EqualActions` wrapping when all children are `Action`s
 
 ## [0.39.0-beta.3] - 2026-07-09

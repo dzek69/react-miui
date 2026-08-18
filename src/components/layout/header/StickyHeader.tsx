@@ -1,16 +1,26 @@
 import React, { forwardRef } from "react";
 
+import type { Position } from "./StickyHeaderContent";
+
+import { cx } from "../../../styled-system/css";
+import { stickyheader as stickyHeaderRecipe } from "../../../styled-system/recipes";
 import { fnWithProps } from "../../../types/fnWithProps";
 import { Header } from "./Header";
-import { Content, StyledStickyHeader } from "./StickyHeader.styled";
+import { Content } from "./StickyHeaderContent";
 
 const err = new TypeError("StickyHeader needs two children - Header and StickyHeader.Content");
+
+// slot classes are deterministic (`className` in StickyHeader.recipe.ts), which keeps the
+// selector exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    root: ".rm-stickyheader__root",
+};
 
 interface Props {
     /**
      * Position of the header
      */
-    position?: "top" | "left" | "right" | "bottom";
+    position?: Position;
     /**
      * Additional class name
      */
@@ -24,13 +34,16 @@ interface Props {
 }
 
 const StickyHeader = fnWithProps(forwardRef<HTMLDivElement, Props>((props, ref) => { // eslint-disable-line react/display-name
-    const { children: _children, position = "top", __dangerouslyDisableChildrenGuard, ...rest } = props;
+    const { children: _children, position = "top", className, __dangerouslyDisableChildrenGuard, ...rest } = props;
+
+    const classes = stickyHeaderRecipe({ position });
+    const rootClassName = cx(classes.root, className);
 
     if (__dangerouslyDisableChildrenGuard) {
         return (
-            <StyledStickyHeader ref={ref} {...rest} position={position}>
+            <div ref={ref} {...rest} className={rootClassName}>
                 {_children}
-            </StyledStickyHeader>
+            </div>
         );
     }
 
@@ -53,14 +66,14 @@ const StickyHeader = fnWithProps(forwardRef<HTMLDivElement, Props>((props, ref) 
     content = content as never;
 
     return (
-        <StyledStickyHeader ref={ref} {...rest} position={position}>
+        <div ref={ref} {...rest} className={rootClassName}>
             {React.cloneElement(header, { position })}
             {React.cloneElement(content, { position })}
-        </StyledStickyHeader>
+        </div>
     );
 }), {
     displayName: "StickyHeader",
-    Content, // @TODO remove "position" from this component props
+    Content,
     /**
      * @deprecated use StickyHeader.toString() instead
      */
@@ -68,9 +81,9 @@ const StickyHeader = fnWithProps(forwardRef<HTMLDivElement, Props>((props, ref) 
         /**
          * @deprecated use StickyHeader.toString() instead
          */
-        root: StyledStickyHeader.toString(),
+        root: SELECTORS.root,
     },
-    toString: () => StyledStickyHeader.toString(),
+    toString: () => SELECTORS.root,
 });
 
 export {
