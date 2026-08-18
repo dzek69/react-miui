@@ -2,28 +2,33 @@ import React, { forwardRef } from "react";
 
 import type { ObjectValue, Value } from "../../../types/form";
 
+import { cx } from "../../../styled-system/css";
+import { choice as choiceRecipe } from "../../../styled-system/recipes";
 import { toObjectValue } from "../../../utils/index";
-import { StyledChoice } from "./Choice.styled";
 import { ChoiceItem } from "./ChoiceItem";
 
-type Variant = "wide" | "left";
-
-type StyledProps = React.ComponentProps<typeof StyledChoice>;
-
-type ChoiceProps = Omit<StyledProps, "onChange"> & {
+type ChoiceProps = Omit<React.ComponentPropsWithoutRef<"div">, "onChange"> & {
     values: Array<Value<string>>;
     value: string;
     name: string;
     onChange: (value: Exclude<Value<string>, ObjectValue>) => void;
-    variant?: Variant | Variant[];
+    wide?: boolean;
+    unaligned?: boolean;
 };
+
+// slot classes are deterministic (`className` in Choice.recipe.ts), which keeps
+// the selector exports plain strings instead of runtime-generated hashes
+const ROOT_SELECTOR = ".rm-choice__root";
 
 // @TODO handle disabled / readonly!
 
 const Choice = forwardRef<HTMLDivElement, ChoiceProps>(({
 
-    value, values, name, onChange, ...props
+    value, values, name, onChange, className, wide, unaligned,
+    ...props
 }, ref) => {
+    const classes = choiceRecipe({ wide: Boolean(wide), unaligned: Boolean(unaligned) });
+
     const opts = values.map(option => {
         const opt = toObjectValue(option);
         return (
@@ -38,14 +43,14 @@ const Choice = forwardRef<HTMLDivElement, ChoiceProps>(({
     });
 
     return (
-        <StyledChoice {...props} ref={ref}>
+        <div {...props} className={cx(classes.root, className)} ref={ref}>
             {opts}
-        </StyledChoice>
+        </div>
     );
 });
 
 Choice.displayName = "Choice";
-Choice.toString = () => StyledChoice.toString();
+Choice.toString = () => ROOT_SELECTOR;
 
 const ChoiceItemSelector = ChoiceItem.toString();
 
