@@ -2,7 +2,7 @@ import React from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { styled } from "../../../theme";
+import { css } from "../../../styled-system/css";
 import { Header } from "./Header";
 import { HeaderIconAction } from "./HeaderIconAction";
 
@@ -40,8 +40,10 @@ const MultipleIcons: Story = {
     },
 };
 
-const HeaderWithCustomIcon = styled(Header, {
-    [`& ${HeaderIconAction.toString()}`]: {
+// the selector is spelled out because panda extracts styles statically and cannot resolve
+// `HeaderIconAction.toString()`; the value is the same
+const customIconHeaderClass = css({
+    "& .rm-headericonaction__control": {
         color: "red",
     },
 });
@@ -78,9 +80,9 @@ const DeepSelector: Story = {
             </>
         );
         return (
-            <HeaderWithCustomIcon after={after}>
+            <Header className={customIconHeaderClass} after={after}>
                 On the left you can see the icon
-            </HeaderWithCustomIcon>
+            </Header>
         );
     },
 };

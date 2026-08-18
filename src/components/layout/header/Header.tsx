@@ -2,9 +2,10 @@ import React, { forwardRef } from "react";
 
 import type { ReactNode } from "react";
 
+import { cx } from "../../../styled-system/css";
+import { header as headerRecipe } from "../../../styled-system/recipes";
 import { Action } from "../../ui/action/Action";
 import { EqualActions } from "../../ui/action/EqualActions";
-import { After, Before, Contents, StyledHeader } from "./Header.styled";
 
 interface Props {
     /**
@@ -30,7 +31,16 @@ interface Props {
     after?: ReactNode;
 }
 
-type HeaderProps = React.ComponentProps<typeof StyledHeader> & Props;
+type HeaderProps = React.ComponentPropsWithoutRef<"div"> & Props;
+
+// slot classes are deterministic (`className` in Header.recipe.ts), which keeps the selector
+// exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    root: ".rm-header__root",
+    contents: ".rm-header__contents",
+    before: ".rm-header__before",
+    after: ".rm-header__after",
+};
 
 /**
  * General purpose header component.
@@ -41,10 +51,13 @@ type HeaderProps = React.ComponentProps<typeof StyledHeader> & Props;
 const Header = forwardRef<HTMLDivElement, HeaderProps>((props, ref) => {
     const {
         position = "top",
+        center, variant,
         before: _before, after: _after,
-        children,
+        children, className,
         ...rest
     } = props;
+
+    const classes = headerRecipe({ position, ...(center ? { center } : {}), ...(variant ? { variant } : {}) });
 
     const chld = React.Children.toArray(props.children);
     const justActions = chld.every(c => {
@@ -54,36 +67,37 @@ const Header = forwardRef<HTMLDivElement, HeaderProps>((props, ref) => {
     let contents = children;
     if (justActions) {
         const mode = position === "top" || position === "bottom" ? "horizontal" : "vertical";
-        contents = <EqualActions mode={mode}>{contents}</EqualActions>;
+        // stitches reached the wrapper with a descendant selector; the slot class goes straight on it
+        contents = <EqualActions mode={mode} className={classes.equalActions}>{contents}</EqualActions>;
     }
 
     let before: ReactNode;
     if (props.before != null) {
-        before = <Before>{props.before}</Before>;
+        before = <div className={classes.before}>{props.before}</div>;
     }
 
     let after: ReactNode;
     if (props.after != null) {
-        after = <After>{props.after}</After>;
+        after = <div className={classes.after}>{props.after}</div>;
     }
 
     return (
-        <StyledHeader {...rest} position={position} data-header-position={position} ref={ref}>
+        <div {...rest} className={cx(classes.root, className)} data-header-position={position} ref={ref}>
             {before}
-            <Contents>
+            <div className={classes.contents}>
                 {contents}
-            </Contents>
+            </div>
             {after}
-        </StyledHeader>
+        </div>
     );
 });
 
 Header.displayName = "Header";
-Header.toString = () => StyledHeader.toString();
+Header.toString = () => SELECTORS.root;
 
-const HeaderBeforeSelector = Before.toString();
-const HeaderContentsSelector = Contents.toString();
-const HeaderAfterSelector = After.toString();
+const HeaderBeforeSelector = SELECTORS.before;
+const HeaderContentsSelector = SELECTORS.contents;
+const HeaderAfterSelector = SELECTORS.after;
 
 export { Header, HeaderBeforeSelector, HeaderContentsSelector, HeaderAfterSelector };
 export type { HeaderProps };

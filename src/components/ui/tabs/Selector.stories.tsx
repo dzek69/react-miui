@@ -2,8 +2,9 @@ import React, { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { css } from "../../../styled-system/css";
 import { styled } from "../../../theme";
-import { Header, HeaderContentsSelector } from "../../layout/header/Header";
+import { Header } from "../../layout/header/Header";
 import { Selector, SelectorItemSelector } from "./Selector";
 
 const meta: Meta = {
@@ -134,12 +135,18 @@ const MultiLine: Story = {
     },
 };
 
+// the selector is spelled out because panda extracts styles statically and cannot resolve
+// `HeaderContentsSelector` across modules; the value is the same
+const lengthyHeaderClass = css({
+    "& .rm-header__contents": { overflow: "hidden" },
+});
+
 const Lengthy: Story = {
     render: (args) => {
         const [current, setCurrent] = useState(args.value ?? "");
 
         return (
-            <Header css={{ [`& ${HeaderContentsSelector}`]: { overflow: "hidden" } }}>
+            <Header className={lengthyHeaderClass}>
                 <Selector
                     {...args}
                     values={manyValues}

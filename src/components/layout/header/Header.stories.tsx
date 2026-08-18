@@ -3,6 +3,7 @@ import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { ICON } from "../../icons/Icon";
+import { Action } from "../../ui/action/Action";
 import { Header } from "./Header";
 import { HeaderIconAction } from "./HeaderIconAction";
 
@@ -61,6 +62,26 @@ const WithButtons: Story = {
     },
 };
 
+/**
+ * When every child is an `Action`, the header wraps them in `EqualActions` on its own
+ * and spaces the group according to `position`.
+ */
+const JustActions: Story = {
+    args: {
+        before: null,
+        after: null,
+    },
+    // the actions have to be Header's direct children — a fragment around them would make
+    // Header see a single non-Action child and skip the wrapping
+    render: ({ children: _children, ...args }) => (
+        <Header {...args}>
+            <Action label={"Alpha"} icon={ICON.checkmark} onClick={handleClick} />
+            <Action label={"Beta"} icon={ICON.heart} onClick={handleClick} />
+            <Action label={"Gamma"} icon={ICON.trash} onClick={handleClick} />
+        </Header>
+    ),
+};
+
 const Vertical: Story = {
     args: {
         before: (
@@ -79,6 +100,7 @@ export {
     Primary,
     LongContent,
     WithButtons,
+    JustActions,
     Vertical,
 };
 

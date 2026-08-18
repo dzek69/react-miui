@@ -10,6 +10,8 @@ import { textAreaRecipe } from "./components/form/textarea/TextArea.recipe";
 import { timePickerRecipe } from "./components/form/timepicker/TimePicker.recipe";
 import { toggleRecipe } from "./components/form/Toggle.recipe";
 import { cardRecipe } from "./components/layout/card/Card.recipe";
+import { headerRecipe } from "./components/layout/header/Header.recipe";
+import { headerIconActionRecipe } from "./components/layout/header/HeaderIconAction.recipe";
 import { darkTheme, theme } from "./theme";
 
 // During the stitches -> panda migration the stitches theme stays the single source of truth;
@@ -47,6 +49,13 @@ const reactMiuiPreset = {
             semanticTokens: {
                 colors,
             },
+            // panda has no runtime `keyframes()` like stitches — shared animations are declared here
+            keyframes: {
+                miuiRipple: {
+                    "0%": { transform: "scale(0)", opacity: "0.35" },
+                    "100%": { transform: "scale(1)", opacity: "0" },
+                },
+            },
             slotRecipes: {
                 toggle: toggleRecipe,
                 input: inputRecipe,
@@ -58,6 +67,8 @@ const reactMiuiPreset = {
                 colorpicker: colorPickerRecipe,
                 label: labelRecipe,
                 card: cardRecipe,
+                header: headerRecipe,
+                headericonaction: headerIconActionRecipe,
             },
         },
     },
