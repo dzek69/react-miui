@@ -1,30 +1,35 @@
 import React, { forwardRef, useCallback } from "react";
 
-import type { ThemeCSS } from "../../theme";
-
+import { cx } from "../../styled-system/css";
+import { colorpicker as colorPickerRecipe } from "../../styled-system/recipes";
 import { contrastColor } from "../utils/colors";
-import { ColorDisplay, LabelWrapper } from "./ColorPicker.styled";
 
-type WrapperProps = React.ComponentProps<typeof LabelWrapper>;
-type ColorDisplayProps = React.ComponentProps<typeof ColorDisplay>;
 type InputProps = React.ComponentProps<"input">;
 
-type ColorPickerProps = Partial<Pick<WrapperProps, "css" | "className">>
-    & Omit<InputProps, "className" | "type" | "value">
-    & Pick<ColorDisplayProps, "variant">
+type DisplayStyle = React.CSSProperties & { "--selected-color"?: string | undefined };
+
+type ColorPickerProps = Omit<InputProps, "className" | "type" | "value">
     & {
+        className?: string;
+        variant?: "pill";
         children?: never;
         error?: boolean;
         label?: string;
         value?: string;
     };
 
+// slot classes are deterministic (`className` in ColorPicker.recipe.ts), which keeps
+// the selector exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    root: ".rm-colorpicker__root",
+    display: ".rm-colorpicker__display",
+};
+
 /**
  * ColorPicker component that uses native color input but with custom styling
  */
 const ColorPicker = forwardRef<HTMLInputElement, ColorPickerProps>(({
     error,
-    css,
     className,
     variant,
     label,
@@ -33,17 +38,13 @@ const ColorPicker = forwardRef<HTMLInputElement, ColorPickerProps>(({
     onChange,
     ...inputProps
 }, ref) => {
-    const style: ThemeCSS = {
+    const classes = colorPickerRecipe(variant ? { variant } : {});
+
+    // both depend on the picked value, so they can only be set inline
+    const style: DisplayStyle = {
         "--selected-color": value,
         ...(value.startsWith("#") ? { color: contrastColor(value) } : {}),
     };
-
-    const wrapperProps: {
-        css?: NonNullable<typeof css>; className?: typeof className;
-    } = { className };
-    if (css) {
-        wrapperProps.css = css;
-    }
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         if (inputProps.readOnly) {
@@ -53,7 +54,7 @@ const ColorPicker = forwardRef<HTMLInputElement, ColorPickerProps>(({
     }, [inputProps.readOnly, onChange]);
 
     return (
-        <LabelWrapper {...wrapperProps} data-error={error}>
+        <label className={cx(classes.root, className)} data-error={error}>
             <input
                 type={"color"}
                 value={value}
@@ -61,17 +62,17 @@ const ColorPicker = forwardRef<HTMLInputElement, ColorPickerProps>(({
                 ref={ref}
                 {...inputProps}
             />
-            <ColorDisplay css={style} variant={variant!}>
+            <div className={classes.display} style={style}>
                 {label}
-            </ColorDisplay>
-        </LabelWrapper>
+            </div>
+        </label>
     );
 });
 
 ColorPicker.displayName = "ColorPicker";
-ColorPicker.toString = () => LabelWrapper.toString();
+ColorPicker.toString = () => SELECTORS.root;
 
-const ColorPickerColorDisplaySelector = ColorDisplay.toString();
+const ColorPickerColorDisplaySelector = SELECTORS.display;
 
 export { ColorPicker, ColorPickerColorDisplaySelector };
 export type { ColorPickerProps };
