@@ -2,7 +2,7 @@ import React from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { styled } from "../../../theme";
+import { css } from "../../../styled-system/css";
 import { Section } from "../section/Section";
 import { Card } from "./Card";
 
@@ -10,6 +10,14 @@ const meta: Meta<typeof Card> = {
     title: "Layout/Card",
     component: Card,
     tags: ["autodocs"],
+    argTypes: {
+        variant: {
+            control: { type: "select" },
+            options: [undefined, "margin"],
+            description: "`margin` adds horizontal margins to the card",
+        },
+        children: { table: { disable: true } },
+    },
 };
 
 type Story = StoryObj<typeof Card>;
@@ -68,7 +76,7 @@ const WithMargin: Story = {
 /**
  * Custom styled Card with a different background color, shadow, and border radius.
  */
-const CustomStyledCard = styled(Card, {
+const customCardClass = css({
     background: "#f0f8ff", // Light blue background
     borderRadius: "10px",
     boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
@@ -80,11 +88,11 @@ const CustomStyledCard = styled(Card, {
  */
 const CustomStyled: Story = {
     render: () => (
-        <CustomStyledCard>
+        <Card className={customCardClass}>
             <Section vertical={true} horizontal={true}>
                 This card has custom styling
             </Section>
-        </CustomStyledCard>
+        </Card>
     ),
 };
 
