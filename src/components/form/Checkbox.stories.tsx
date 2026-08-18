@@ -1,10 +1,8 @@
 import React, { useCallback, useState } from "react";
 
-import { omit } from "@ezez/utils";
-
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { styled } from "../../theme";
+import { css } from "../../styled-system/css";
 import { Div } from "../native";
 import { Checkbox } from "./Checkbox";
 
@@ -56,9 +54,10 @@ type Story = StoryObj<typeof Checkbox>;
 
 const Primary: Story = {};
 
-const Green = styled(Checkbox, {
-    "--color": "$colors$green1",
-});
+// `--color` on the checkbox itself is the supported way to recolor it — note it has to land on
+// the label (via className), not on the inner input, which is where a `style` prop would go
+const blueClass = css({ "--color": "token(colors.blue5)" });
+const greenClass = css({ "--color": "token(colors.green1)" });
 
 const AllAtOnce: Story = {
     render: (args) => {
@@ -69,10 +68,10 @@ const AllAtOnce: Story = {
             <>
                 <Div>Red (deprecated prop):</Div>
                 <Checkbox {...args} color={"red"} />
-                <Div>Blue (css):</Div>
-                <Checkbox {...args} css={{ "--color": "$blue5" }} />
-                <Div>Green (composed):</Div>
-                <Green {...omit(args, ["ref"])} />
+                <Div>Blue (--color via className):</Div>
+                <Checkbox {...args} className={blueClass} />
+                <Div>Green (--color via className):</Div>
+                <Checkbox {...args} className={greenClass} />
                 <Div>Always controlled: (checked: {String(v)})</Div>
                 <Checkbox {...args} checked={v} onChange={handleToggle} />
                 <Div>Always disabled:</Div>

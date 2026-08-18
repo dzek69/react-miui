@@ -4,11 +4,14 @@ The format is based on [EZEZ Changelog](https://ezez.dev/guidelines/changelog/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [UNRELEASED]
+### Breaking
+- `Checkbox` no longer accepts the stitches `css` prop; use `className` (e.g. panda's `css()`) or set the `--color` custom property
 ### Fixed
+- `Checkbox` checked + disabled has its own (darker) background now, the rule for it never matched
 - `TimePicker` with `withSeconds` no longer overflows
 - `TimePicker` wheels keep the touch momentum of a flick
 ### Dev
-- `Textarea`, `Select`, `TimePicker` moved to Panda.css
+- `Textarea`, `Select`, `TimePicker`, `Checkbox` moved to Panda.css
 
 ## [0.39.0-beta.3] - 2026-07-09
 ### Breaking

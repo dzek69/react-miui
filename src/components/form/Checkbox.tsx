@@ -1,37 +1,38 @@
 import React, { forwardRef, useCallback } from "react";
 
-import type { ThemeCSS } from "../../theme";
-
+import { cx } from "../../styled-system/css";
+import { checkbox as checkboxRecipe } from "../../styled-system/recipes";
 import { Checkmark } from "../icons/Checkmark";
-import { CheckmarkWrapper, LabelWrapper, TextLabel } from "./Checkbox.styled";
 
-type LabelWrapperProps = React.ComponentProps<typeof LabelWrapper>;
 type InputProps = React.ComponentProps<"input">;
 
-type CheckboxProps = Partial<Pick<LabelWrapperProps, "css" | "className">>
-    & Omit<InputProps, "className"> & {
-        /**
-         * @deprecated use --color css variable instead
-         */
-        color?: string;
-        children: React.ReactNode;
-        error?: boolean;
-    };
+type CustomPropertyStyle = React.CSSProperties & { "--color"?: string | undefined };
+
+type CheckboxProps = Omit<InputProps, "className"> & {
+    className?: string;
+    /**
+     * @deprecated use --color css variable instead
+     */
+    color?: string;
+    children: React.ReactNode;
+    error?: boolean;
+};
+
+// slot classes are deterministic (`className` in Checkbox.recipe.ts), which keeps
+// the selector exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    root: ".rm-checkbox__root",
+    checkmark: ".rm-checkbox__checkmark",
+    text: ".rm-checkbox__text",
+};
 
 /**
  * Checkbox component
  */
 const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
-
-    color, error, name, onChange, children, css, className, ...inputProps
+    color, error, name, onChange, children, className, ...inputProps
 }, ref) => {
-    const style: ThemeCSS = {};
-    color && (style["--color"] = color);
-
-    const wrapperProps: { css?: NonNullable<typeof css>; className?: typeof className } = { className };
-    if (css) {
-        wrapperProps.css = css;
-    }
+    const classes = checkboxRecipe();
 
     const handleChange: React.ChangeEventHandler<HTMLInputElement> = useCallback((e) => {
         if (inputProps.readOnly) {
@@ -42,8 +43,12 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
         onChange?.(e);
     }, [inputProps.readOnly, onChange]);
 
+    // the deprecated `color` prop feeds the same custom property the recipe reads
+    const colorStyle: CustomPropertyStyle = { "--color": color };
+    const checkmarkStyle = color ? colorStyle : undefined;
+
     return (
-        <LabelWrapper {...wrapperProps}>
+        <label className={cx(classes.root, className)}>
             <input
                 type={"checkbox"}
                 name={name}
@@ -52,17 +57,17 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
                 ref={ref}
                 {...inputProps}
             />
-            <CheckmarkWrapper css={style}><Checkmark /></CheckmarkWrapper>
-            <TextLabel>{children}</TextLabel>
-        </LabelWrapper>
+            <div className={classes.checkmark} style={checkmarkStyle}><Checkmark /></div>
+            <span className={classes.text}>{children}</span>
+        </label>
     );
 });
 
 Checkbox.displayName = "Checkbox";
-Checkbox.toString = () => LabelWrapper.toString();
+Checkbox.toString = () => SELECTORS.root;
 
-const CheckboxCheckmarkWrapperSelector = CheckmarkWrapper.toString();
-const CheckboxTextLabelSelector = TextLabel.toString();
+const CheckboxCheckmarkWrapperSelector = SELECTORS.checkmark;
+const CheckboxTextLabelSelector = SELECTORS.text;
 
 export { Checkbox, CheckboxCheckmarkWrapperSelector, CheckboxTextLabelSelector };
 export type { CheckboxProps };

@@ -1,5 +1,6 @@
 import type { Preset } from "@pandacss/dev";
 
+import { checkboxRecipe } from "./components/form/Checkbox.recipe";
 import { inputRecipe } from "./components/form/input/Input.recipe";
 import { selectRecipe } from "./components/form/Select.recipe";
 import { textAreaRecipe } from "./components/form/textarea/TextArea.recipe";
@@ -48,6 +49,7 @@ const reactMiuiPreset = {
                 textarea: textAreaRecipe,
                 select: selectRecipe,
                 timepicker: timePickerRecipe,
+                checkbox: checkboxRecipe,
             },
         },
     },
