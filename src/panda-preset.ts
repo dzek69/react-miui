@@ -4,6 +4,7 @@ import { checkboxRecipe } from "./components/form/Checkbox.recipe";
 import { choiceRecipe } from "./components/form/choice/Choice.recipe";
 import { colorPickerRecipe } from "./components/form/ColorPicker.recipe";
 import { inputRecipe } from "./components/form/input/Input.recipe";
+import { labelRecipe } from "./components/form/Label.recipe";
 import { selectRecipe } from "./components/form/Select.recipe";
 import { textAreaRecipe } from "./components/form/textarea/TextArea.recipe";
 import { timePickerRecipe } from "./components/form/timepicker/TimePicker.recipe";
@@ -54,6 +55,7 @@ const reactMiuiPreset = {
                 checkbox: checkboxRecipe,
                 choice: choiceRecipe,
                 colorpicker: colorPickerRecipe,
+                label: labelRecipe,
             },
         },
     },

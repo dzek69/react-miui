@@ -1,38 +1,47 @@
 import React, { forwardRef } from "react";
 
-import { StyledLabel, StyledText } from "./Label.styled";
+import { cx } from "../../styled-system/css";
+import { label as labelRecipe } from "../../styled-system/recipes";
 
-type StyledLabelProps = React.ComponentProps<typeof StyledLabel>;
-
-type LabelProps = Partial<Pick<StyledLabelProps, "css" | "className">> & {
+type LabelProps = {
+    className?: string;
     label?: React.ReactNode;
     variant?: "big";
     children: React.ReactNode;
 };
 
+// slot classes are deterministic (`className` in Label.recipe.ts), which keeps
+// the selector exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    root: ".rm-label__root",
+    text: ".rm-label__text",
+};
+
 const Label = forwardRef<HTMLLabelElement, LabelProps>((props, ref) => {
-    const { label, variant, children, ...rest } = props;
+    const { label, variant, children, className, ...rest } = props;
+
+    const classes = labelRecipe(variant ? { variant } : {});
 
     const labelElement = label
         ? (
-            <StyledText {...(variant ? { variant } : undefined)}>
+            <div className={classes.text}>
                 {label}
-            </StyledText>
+            </div>
         )
         : null;
 
     return (
-        <StyledLabel {...rest} ref={ref}>
+        <label {...rest} className={cx(classes.root, className)} ref={ref}>
             {labelElement}
             {children}
-        </StyledLabel>
+        </label>
     );
 });
 
 Label.displayName = "Label";
-Label.toString = () => StyledLabel.toString();
+Label.toString = () => SELECTORS.root;
 
-const LabelTextSelector = StyledText.toString();
+const LabelTextSelector = SELECTORS.text;
 
 export { Label, LabelTextSelector };
 export type { LabelProps };
