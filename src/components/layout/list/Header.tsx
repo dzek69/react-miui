@@ -1,56 +1,49 @@
 import React, { forwardRef } from "react";
 
-import type { VariantProps } from "@stitches/react";
+import type { ListItemProps } from "./Item";
 
-import { dimensionsPxToRem, fontPxToRem, styled } from "../../../theme";
-import { Item, ListItemInnerContainerClassNameSelector } from "./Item";
+import { cx } from "../../../styled-system/css";
+import { listheader as listHeaderRecipe } from "../../../styled-system/recipes";
+import { Item } from "./Item";
 
-const StyledContent = styled("div", {
-    flex: 1,
-});
+type HeaderProps = Omit<ListItemProps, "selected"> & {
+    as?: string;
+};
 
-const StyledHeader = styled(Item, {
-    // eslint-disable-next-line @typescript-eslint/no-magic-numbers
-    paddingTop: dimensionsPxToRem(80),
-    // eslint-disable-next-line @typescript-eslint/no-magic-numbers
-    paddingBottom: dimensionsPxToRem(40),
-    // eslint-disable-next-line @typescript-eslint/no-magic-numbers
-    fontSize: fontPxToRem(26),
-    color: "$sub",
-    textTransform: "uppercase",
-
-    [`& ${ListItemInnerContainerClassNameSelector}`]: {
-        minHeight: 0,
-    },
-
-    variants: {
-        inset: {
-            true: {
-                paddingLeft: 0,
-                paddingRight: 0,
-            },
-        },
-    },
-});
-
-type StyledHeaderProps = React.ComponentProps<typeof StyledHeader>;
-type Variants = VariantProps<typeof StyledHeader>;
+// slot classes are deterministic (`className` in the recipes), which keeps the selector
+// exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    root: ".rm-listheader__root",
+    content: ".rm-listheader__content",
+};
 
 /**
  * Use this to render a header within a `List`.
  * Use `as` prop to define which tag to use.
  */
-const Header = forwardRef<HTMLLIElement, StyledHeaderProps & Variants & { as?: string }>(({ as, ...props }, ref) => {
+const Header = forwardRef<HTMLLIElement, HeaderProps>(({ as, inset, className, children, ...props }, ref) => {
+    // a header renders as a list item, so its own rules have to beat the item recipe's — see
+    // the `&&` specificity bump in Header.recipe.ts
+    const classes = listHeaderRecipe(inset ? { inset } : {});
+
+    const Tag = (as ?? "div") as "div";
+
     return (
-        <StyledHeader {...props} ref={ref}>
-            <StyledContent {...(as ? { as } : undefined)}>{props.children}</StyledContent>
-        </StyledHeader>
+        <Item
+            {...props}
+            {...(inset === undefined ? {} : { inset })}
+            className={cx(classes.root, className)}
+            ref={ref}
+        >
+            <Tag className={classes.content}>{children}</Tag>
+        </Item>
     );
 });
 
 Header.displayName = "List.Header";
-Header.toString = () => StyledHeader.toString();
+Header.toString = () => SELECTORS.root;
 
-const ListHeaderContentSelector = StyledContent.toString();
+const ListHeaderContentSelector = SELECTORS.content;
 
 export { Header, ListHeaderContentSelector };
+export type { HeaderProps };

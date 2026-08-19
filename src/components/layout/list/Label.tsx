@@ -1,35 +1,42 @@
-import React from "react";
+import React, { forwardRef } from "react";
 
 import type { ReactNode } from "react";
 
-import { dimensionsPxToRem, fontPxToRem, styled } from "../../../theme";
+import { cx } from "../../../styled-system/css";
+import { listlabel as listLabelRecipe } from "../../../styled-system/recipes";
 
-const SubLabel = styled("div", {
-    // eslint-disable-next-line @typescript-eslint/no-magic-numbers
-    fontSize: fontPxToRem(27),
-    color: "$sub",
-    // eslint-disable-next-line @typescript-eslint/no-magic-numbers
-    marginTop: fontPxToRem(27 / 3),
-});
+type LabelProps = React.ComponentPropsWithoutRef<"div"> & {
+    sub?: ReactNode;
+};
 
-const StyledLabel = styled("div", {
-    // eslint-disable-next-line @typescript-eslint/no-magic-numbers
-    padding: `${dimensionsPxToRem(54)} 0`,
-});
-
-type StyledLabelProps = React.ComponentProps<typeof StyledLabel>;
+// slot classes are deterministic (`className` in Label.recipe.ts), which keeps the selector
+// exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    root: ".rm-listlabel__root",
+    sub: ".rm-listlabel__sub",
+};
 
 /**
  * Use this to render a label within `Item`, optionally you can render a sublabel as well (with a tip message for
  * example).
  */
-const Label: React.FC<StyledLabelProps & { sub?: ReactNode }> = ({ sub, ...props }) => {
-    return (
-        <StyledLabel {...props}>
-            <div>{props.children}</div>
-            {sub != null && <SubLabel>{sub}</SubLabel>}
-        </StyledLabel>
-    );
-};
+const Label = forwardRef<HTMLDivElement, LabelProps>((props, ref) => {
+    const { sub, className, children, ...rest } = props;
 
-export { Label };
+    const classes = listLabelRecipe();
+
+    return (
+        <div {...rest} className={cx(classes.root, className)} ref={ref}>
+            <div>{children}</div>
+            {sub != null && <div className={classes.sub}>{sub}</div>}
+        </div>
+    );
+});
+
+Label.displayName = "List.Item.Label";
+Label.toString = () => SELECTORS.root;
+
+const ListLabelSubSelector = SELECTORS.sub;
+
+export { Label, ListLabelSubSelector };
+export type { LabelProps };

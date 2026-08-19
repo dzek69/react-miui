@@ -1,9 +1,10 @@
 import React, { forwardRef, useRef } from "react";
 
+import { cx } from "../../../styled-system/css";
+import { listitem as listItemRecipe } from "../../../styled-system/recipes";
 import { fnWithProps } from "../../../types/fnWithProps";
 import { useRipple } from "../../../utils/useRipple";
-import { ICON } from "../../icons/Icon";
-import { StyledIcon, StyledInnerContainer, StyledItem, StyledNoIcon } from "./Item.styled";
+import { ICON, Icon } from "../../icons/Icon";
 import { Label } from "./Label";
 import { Value } from "./Value";
 
@@ -39,11 +40,27 @@ interface SubComponents {
     Value: typeof Value;
 }
 
-const icon = <StyledIcon name={ICON.forward} />;
-const noIcon = <StyledNoIcon />;
+// slot classes are deterministic (`className` in Item.recipe.ts), which keeps the selector
+// exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    root: ".rm-listitem__root",
+    inner: ".rm-listitem__inner",
+    icon: ".rm-listitem__icon",
+};
 
-const ListItemInnerContainerClassNameSelector = StyledInnerContainer.toString();
-type StyledItemProps = React.ComponentProps<typeof StyledItem>;
+const ListItemInnerContainerClassNameSelector = SELECTORS.inner;
+
+// the icon slot has no variants, so its class never changes
+const iconClassName = listItemRecipe().icon;
+const icon = <Icon name={ICON.forward} className={iconClassName} />;
+const noIcon = <span className={iconClassName} />;
+
+type StyledItemProps = React.ComponentPropsWithoutRef<"li"> & {
+    inset?: boolean;
+    selected?: boolean;
+};
+
+type ListItemProps = StyledItemProps & Props;
 
 /**
  * Represents a single item in a list.
@@ -53,8 +70,7 @@ type StyledItemProps = React.ComponentProps<typeof StyledItem>;
  * - `Value`: for rendering the value (usually on the right)
  * It can be however used with any children.
  *
- * `ratio` prop can be used to set the flex ratio of each child. The child must support either `style` or `css` prop
- * that accept object like: `{ flex: 1 }`.
+ * `ratio` prop can be used to set the flex ratio of each child. The child must support the `style` prop.
  *
  * List.Item has two variants:
  * - `inset`: which adds padding to the left and right side of the item - it should be used when the list is inset (it's
@@ -69,14 +85,20 @@ type StyledItemProps = React.ComponentProps<typeof StyledItem>;
  */
 const ItemBase = forwardRef<
     HTMLLIElement, StyledItemProps & Props
->(({ href, to, onClick, Link, ratio, ...props }, ref) => { // eslint-disable-line max-lines-per-function
+>(({ href, to, onClick, Link, ratio, inset, selected, className, ...props }, ref) => { // eslint-disable-line max-lines-per-function, max-statements
     const innerRef = useRef<HTMLElement | null>(null);
     const ripple = useRipple({ ref: innerRef });
 
+    const classes = listItemRecipe({
+        ...(inset ? { inset } : {}),
+        ...(selected ? { selected } : {}),
+    });
+    const rootClassName = cx(classes.root, className);
+
     const r = ratio ? ratio.split("/") : [];
 
-    const pre = typeof props.selected === "boolean"
-        ? <Label>{props.selected ? icon : noIcon}</Label>
+    const pre = typeof selected === "boolean"
+        ? <Label>{selected ? icon : noIcon}</Label>
         : null;
 
     const ren = !r.length
@@ -92,7 +114,6 @@ const ItemBase = forwardRef<
             }
             return React.cloneElement(child, {
                 style: { flex },
-                css: { flex },
             });
         }) ?? [];
 
@@ -107,53 +128,54 @@ const ItemBase = forwardRef<
         }
 
         return (
-            <StyledItem {...props} ref={ref}>
+            <li {...props} className={rootClassName} ref={ref}>
                 <Link href={to}>
-                    <StyledInnerContainer
-                        as={"a"}
+                    <a
+                        className={classes.inner}
                         href={to}
                         ref={innerRef as React.Ref<HTMLAnchorElement>}
                         {...rippleProps}
                     >
                         {pre}{ren}{ripple.ripples}
-                    </StyledInnerContainer>
+                    </a>
                 </Link>
-            </StyledItem>
+            </li>
         );
     }
 
     if (href) {
         return (
-            <StyledItem {...props} ref={ref}>
-                <StyledInnerContainer
-                    as={"a"}
+            <li {...props} className={rootClassName} ref={ref}>
+                <a
+                    className={classes.inner}
                     href={href}
                     onClick={onClick}
                     ref={innerRef as React.Ref<HTMLAnchorElement>}
                     {...rippleProps}
                 >
                     {pre}{ren}{ripple.ripples}
-                </StyledInnerContainer>
-            </StyledItem>
+                </a>
+            </li>
         );
     }
 
     if (onClick) {
         return (
-            <StyledItem {...props} ref={ref}>
-                <StyledInnerContainer
-                    as={"button"}
+            <li {...props} className={rootClassName} ref={ref}>
+                <button
+                    type={"button"}
+                    className={classes.inner}
                     onClick={onClick}
                     ref={innerRef as React.Ref<HTMLButtonElement>}
                     {...rippleProps}
                 >
                     {pre}{ren}{ripple.ripples}
-                </StyledInnerContainer>
-            </StyledItem>
+                </button>
+            </li>
         );
     }
 
-    return <StyledItem {...props} ref={ref}><StyledInnerContainer>{pre}{ren}</StyledInnerContainer></StyledItem>;
+    return <li {...props} className={rootClassName} ref={ref}><div className={classes.inner}>{pre}{ren}</div></li>;
 });
 
 ItemBase.displayName = "List.Item";
@@ -162,11 +184,12 @@ const Item = fnWithProps(ItemBase, {
     Label,
     Value,
 });
-Item.toString = () => StyledItem.toString();
+Item.toString = () => SELECTORS.root;
 
 export { Item, ListItemInnerContainerClassNameSelector };
 
 export type {
     Props as ItemProps,
+    ListItemProps,
     SubComponents as ItemSubComponents,
 };

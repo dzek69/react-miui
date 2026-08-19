@@ -33,9 +33,12 @@ const Primary: Story = {
 };
 
 const FullFeaturedExample: Story = {
+    args: {
+        inset: false,
+    },
     render: (args) => {
         return (
-            <List>
+            <List {...args}>
                 <List.Header>GPS settings</List.Header>
                 <List.Item>
                     <List.Item.Label sub={"Higher precision means higher battery usage"}>

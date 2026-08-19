@@ -1,25 +1,20 @@
 import React, { forwardRef } from "react";
 
-import { pxToRem, styled } from "../../../theme";
+import { cx } from "../../../styled-system/css";
+import { list as listRecipe } from "../../../styled-system/recipes";
 import { fnWithProps } from "../../../types/fnWithProps";
 import { Header } from "./Header";
 import { Item, ListItemInnerContainerClassNameSelector } from "./Item";
 
-const StyledList = styled("ul", {
-    // eslint-disable-next-line @typescript-eslint/no-magic-numbers
-    margin: `0 ${pxToRem(23)}`,
-    padding: 0,
+type ListProps = React.ComponentPropsWithoutRef<"ul"> & {
+    inset?: boolean;
+};
 
-    variants: {
-        inset: {
-            true: {
-                margin: 0,
-            },
-        },
-    },
-});
-
-type StyledListProps = React.ComponentProps<typeof StyledList>;
+// slot class is deterministic (`className` in List.recipe.ts), which keeps the selector
+// export a plain string instead of a runtime-generated hash
+const SELECTORS = {
+    root: ".rm-list__root",
+};
 
 /**
  * Component for rendering menu lists.
@@ -33,18 +28,22 @@ type StyledListProps = React.ComponentProps<typeof StyledList>;
  *
  * See `Item` and `Header` for more information about their usage.
  */
-const ListBase = forwardRef<HTMLUListElement, StyledListProps>((props, ref) => {
-    const chld = React.Children.map(props.children, (child) => {
+const ListBase = forwardRef<HTMLUListElement, ListProps>((props, ref) => {
+    const { inset, className, children, ...rest } = props;
+
+    const classes = listRecipe(inset ? { inset } : {});
+
+    const chld = React.Children.map(children, (child) => {
         if (child && typeof child === "object" && "type" in child && (child.type === Item || child.type === Header)) {
             return React.cloneElement(child, {
-                inset: props.inset,
+                inset,
             });
         }
         return child;
     });
 
     return (
-        <StyledList {...props} ref={ref}>{chld}</StyledList>
+        <ul {...rest} className={cx(classes.root, className)} ref={ref}>{chld}</ul>
     );
 });
 ListBase.displayName = "List";
@@ -53,6 +52,7 @@ const List = fnWithProps(ListBase, { // it will keep displayName
     Header,
     Item,
 });
-List.toString = () => StyledList.toString();
+List.toString = () => SELECTORS.root;
 
 export { List, ListItemInnerContainerClassNameSelector };
+export type { ListProps };

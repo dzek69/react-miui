@@ -13,6 +13,11 @@ import { cardRecipe } from "./components/layout/card/Card.recipe";
 import { headerRecipe } from "./components/layout/header/Header.recipe";
 import { headerIconActionRecipe } from "./components/layout/header/HeaderIconAction.recipe";
 import { stickyHeaderRecipe } from "./components/layout/header/StickyHeader.recipe";
+import { listHeaderRecipe } from "./components/layout/list/Header.recipe";
+import { listItemRecipe } from "./components/layout/list/Item.recipe";
+import { listLabelRecipe } from "./components/layout/list/Label.recipe";
+import { listRecipe } from "./components/layout/list/List.recipe";
+import { listValueRecipe } from "./components/layout/list/Value.recipe";
 import { darkTheme, theme } from "./theme";
 
 // During the stitches -> panda migration the stitches theme stays the single source of truth;
@@ -71,6 +76,11 @@ const reactMiuiPreset = {
                 header: headerRecipe,
                 headericonaction: headerIconActionRecipe,
                 stickyheader: stickyHeaderRecipe,
+                list: listRecipe,
+                listitem: listItemRecipe,
+                listheader: listHeaderRecipe,
+                listlabel: listLabelRecipe,
+                listvalue: listValueRecipe,
             },
         },
     },

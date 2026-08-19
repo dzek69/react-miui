@@ -17,9 +17,21 @@ React component library inspired by old MIUI design. Pre-1.0 (v0.32.1), breaking
 
 ## Architecture
 
-### Styling: Stitches CSS-in-JS
+### Styling: migrating Stitches -> Panda.css
 
-All styling uses `@stitches/react`. SCSS was fully removed in v0.29.0. The theme system is defined in `src/theme.ts`:
+An in-progress migration replaces `@stitches/react` with Panda.css, component by component. A
+migrated component keeps its styles in a `Component.recipe.ts` slot recipe registered in
+`src/panda-preset.ts`, and takes `className` instead of the stitches `css` prop.
+
+**Read `PANDA-MIGRATION.md` before touching a consumer app.** Its first section is the trap worth
+remembering: panda's `styled()` treats any prop whose name is a CSS property (`position`, `inset`,
+`color`, `content`, `outline`, ...) as a style prop and silently does not forward it. When adding a
+prop or a recipe variant, check the name with `isCssProperty()` from `@pandacss/is-valid-prop` and
+add it to the table in that file if it hits.
+
+### Styling: Stitches CSS-in-JS (components not migrated yet)
+
+Everything not migrated yet is styled with `@stitches/react`. SCSS was fully removed in v0.29.0. The theme system is defined in `src/theme.ts` and stays the single source of truth for both systems — the panda preset derives its tokens from it:
 
 - **Theme tokens**: Colors (`$background`, `$text`, `$mainColor`, etc.), with a complete `darkTheme` variant
 - **Unit converters**: `pxToRem()`, `dimensionsPxToRem()` (ratio 3), `borderPxToRem()` (ratio 1), `fontPxToRem()` (ratio 1.666) — always use these instead of raw rem/px values
