@@ -20,6 +20,7 @@ import { listRecipe } from "./components/layout/list/List.recipe";
 import { listValueRecipe } from "./components/layout/list/Value.recipe";
 import { sectionRecipe } from "./components/layout/section/Section.recipe";
 import { tableRecipe } from "./components/layout/table/Table.recipe";
+import { buttonRecipe } from "./components/ui/button/Button.recipe";
 import { darkTheme, theme } from "./theme";
 
 // During the stitches -> panda migration the stitches theme stays the single source of truth;
@@ -85,6 +86,7 @@ const reactMiuiPreset = {
                 listvalue: listValueRecipe,
                 section: sectionRecipe,
                 table: tableRecipe,
+                button: buttonRecipe,
             },
         },
     },

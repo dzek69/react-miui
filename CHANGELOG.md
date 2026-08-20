@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `StickyHeader.Content` is a regular component now instead of a bare styled `div`; it no longer accepts the stitches `css` prop and cannot be wrapped in `styled()` — use `className` (e.g. panda's `css()`)
 - `List`, `List.Item`, `List.Header`, `List.Item.Label` and `List.Item.Value` no longer accept the stitches `css` prop and cannot be wrapped in `styled()` — use `className` (e.g. panda's `css()`); `List.Item.Value` was a bare styled `div` before
 - `List.Item` with `onClick` renders its button with `type="button"`, so it no longer submits a surrounding form
+- `Button` default `type` is now `button`, no longer (browser default) `submit`
 ### Fixed
 - `Choice` no longer accepts the `variant` prop; it did not applied any style, use the `wide` and `unaligned` props instead
 - `Checkbox` checked + disabled has its own (darker) background now, the rule for it never matched
@@ -25,7 +26,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `HeaderIconAction` renders its button with `type="button"`, so it no longer submits a surrounding form
 - `StickyHeader` stories not actually sticking
 ### Dev
-- `Textarea`, `Select`, `TimePicker`, `Checkbox`, `Choice`, `ColorPicker`, `Label`, `Card`, `Header`, `HeaderIconAction`, `StickyHeader`, `List` (with `Item`, `Header`, `Label`, `Value`), `Section` (with `Section.Container` and `SearchContainer`), `Table` moved to Panda.css
+- `Textarea`, `Select`, `TimePicker`, `Checkbox`, `Choice`, `ColorPicker`, `Label`, `Card`, `Header`, `HeaderIconAction`, `StickyHeader`, `List` (with `Item`, `Header`, `Label`, `Value`), `Section` (with `Section.Container` and `SearchContainer`), `Table`, `Button` moved to Panda.css
 - new `Header` story showing the automatic `EqualActions` wrapping when all children are `Action`s
 - added stitches -> panda migration guide
 
