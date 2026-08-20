@@ -29,6 +29,11 @@ remembering: panda's `styled()` treats any prop whose name is a CSS property (`p
 prop or a recipe variant, check the name with `isCssProperty()` from `@pandacss/is-valid-prop` and
 add it to the table in that file if it hits.
 
+The same file also covers the shorthand utils: panda's `px`/`py`/`mx`/`my` expand to *logical*
+properties while the Stitches ones expanded to physical, and panda has no `size` at all (it is
+`boxSize`). When porting a `.styled.ts`, spell those longhands out rather than reusing the
+shorthand.
+
 ### Styling: Stitches CSS-in-JS (components not migrated yet)
 
 Everything not migrated yet is styled with `@stitches/react`. SCSS was fully removed in v0.29.0. The theme system is defined in `src/theme.ts` and stays the single source of truth for both systems — the panda preset derives its tokens from it:

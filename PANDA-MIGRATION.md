@@ -77,6 +77,35 @@ For anything more involved than a single declaration, set a CSS custom property 
 it in the stylesheet — that is how `Checkbox` (`--color`) and `ColorPicker` (`--selected-color`)
 handle their dynamic values.
 
+## ⚠️ The shorthand utils are not panda's utils
+
+Values transfer verbatim (above), but the five shorthands react-miui registered in its Stitches
+config do not. Panda has its own `px`/`py`/`mx`/`my` and they expand to **logical** properties,
+while ours always expanded to the physical ones:
+
+| in a stitches style object | what react-miui meant | what panda's own shorthand does |
+|----------------------------|----------------------|---------------------------------|
+| `px: v`                    | `paddingLeft` + `paddingRight` | `padding-inline: v` |
+| `py: v`                    | `paddingTop` + `paddingBottom` | `padding-block: v`  |
+| `mx: v`                    | `marginLeft` + `marginRight`   | `margin-inline: v`  |
+| `my: v`                    | `marginTop` + `marginBottom`   | `margin-block: v`   |
+| `size: v`                  | `width` + `height`             | **no such utility** — use `boxSize` |
+
+The first four compile fine and look identical in LTR; they only diverge in RTL. Spell the
+longhands out instead of trusting the shorthand to mean the same thing:
+
+```ts
+py: pxToRem(23)   →   paddingTop: pxToRem(23), paddingBottom: pxToRem(23)
+size: 64          →   boxSize: 64
+```
+
+`size` is the loud one: panda has no `size` utility, so it passes the name straight through to CSS
+as a dead `size: 64` declaration that browsers ignore. TypeScript does reject it
+(`TS2769: No overload matches this call`), so it only slips past if the error is silenced.
+
+`boxSize` is a genuine 1:1 replacement — it transforms to `{ width, height }`, and neither has a
+directional variant, so there is nothing to get wrong.
+
 ## `styled(Component, …)` still exists
 
 Panda ships its own `styled`, so wrappers survive the move — the style object just gains a `base`

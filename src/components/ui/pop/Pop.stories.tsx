@@ -4,12 +4,15 @@ import { SunOne } from "@icon-park/react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { css } from "../../../styled-system/css";
 import { ICON, Icon } from "../../icons/Icon";
 import { Header } from "../../layout/header/Header";
 import { HeaderIconAction } from "../../layout/header/HeaderIconAction";
 import { StickyHeader } from "../../layout/header/StickyHeader";
 import { Section } from "../../layout/section/Section";
 import { Pop } from "./Pop";
+
+const tallSectionClass = css({ minHeight: 600 });
 
 const meta: Meta = {
     title: "Components/UI/Pop",
@@ -84,7 +87,7 @@ const Primary: Story = {
                     Some place
                 </Header>
                 <StickyHeader.Content>
-                    <Section horizontal={true} vertical={true} css={{ minHeight: 600 }}>
+                    <Section horizontal={true} vertical={true} className={tallSectionClass}>
                         Click on the left or right icon to open the menu
                     </Section>
                 </StickyHeader.Content>
