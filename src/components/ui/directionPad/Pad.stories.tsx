@@ -2,6 +2,7 @@ import React, { useCallback, useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { css } from "../../../styled-system/css";
 import { DirectionPad } from "./Pad";
 
 const meta: Meta<typeof DirectionPad> = {
@@ -93,8 +94,29 @@ const HorizontalOnly: Story = {
     },
 };
 
+// the pad itself and its parts are targeted through the class names the component exposes
+// (`DirectionPad.toString()`, `DirectionPadMiddleSelector`, `DirectionPadButtonDotSelector`);
+// they are spelled out here because panda can only extract literal selectors
+const customPadClass = css({
+    "background": "linear-gradient(145deg, #2b3a55, #121826)",
+    "borderColor": "#f5a623",
+    "borderWidth": "3px",
+    "boxShadow": "0 6px 16px rgba(0, 0, 0, 0.35)",
+    "& .rm-directionpad__dot": {
+        background: "#f5a623",
+        width: "8px",
+        height: "8px",
+    },
+    "& .rm-directionpad__middle": {
+        color: "#f5a623",
+        borderColor: "#f5a623",
+        fontWeight: "bold",
+    },
+});
+
 /**
- * Custom styled variant of DirectionPad with a different background color.
+ * Custom styled variant of DirectionPad, restyled through `className`: the pad's background and
+ * border, the dots and the middle button.
  */
 const CustomStyled: Story = {
     render: () => {
@@ -121,7 +143,7 @@ const CustomStyled: Story = {
         }, []);
 
         return (
-            <div style={{ backgroundColor: "#f5f5f5", padding: "20px", borderRadius: "8px" }}>
+            <>
                 <DirectionPad
                     onLeftPress={handleLeftClick}
                     onRightPress={handleRightClick}
@@ -129,12 +151,12 @@ const CustomStyled: Story = {
                     onDownPress={handleDownClick}
                     onMiddlePress={handleMiddleClick}
                     middleLabel={"OK"}
-                    className={"custom-pad"}
+                    className={customPadClass}
                 />
                 <div style={{ marginTop: "20px", textAlign: "center" }}>
                     Last clicked button: {lastClick}
                 </div>
-            </div>
+            </>
         );
     },
 };

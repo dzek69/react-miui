@@ -1,8 +1,9 @@
 import React, { forwardRef } from "react";
 
+import { cx } from "../../../styled-system/css";
+import { directionpad as directionPadRecipe } from "../../../styled-system/recipes";
 import { PadButton as Button, PadButtonDotSelector } from "./Button";
 import { PadMiddle as Middle } from "./Middle";
-import { StyledLine, StyledPad } from "./Pad.styled";
 
 type DirectionPadProps = {
     onUpPress?: () => void;
@@ -14,28 +15,37 @@ type DirectionPadProps = {
     className?: string;
 };
 
+// slot classes are deterministic (`className` in Pad.recipe.ts), which keeps the selector
+// exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    root: ".rm-directionpad__root",
+    line: ".rm-directionpad__line",
+};
+
 const Pad = forwardRef<HTMLDivElement, DirectionPadProps>((props, ref) => {
+    const classes = directionPadRecipe();
+
     return (
-        <StyledPad className={props.className} ref={ref}>
-            <StyledLine>
+        <div className={cx(classes.root, props.className)} ref={ref}>
+            <div className={classes.line}>
                 <Button onClick={props.onUpPress} />
-            </StyledLine>
-            <StyledLine>
+            </div>
+            <div className={classes.line}>
                 <Button onClick={props.onLeftPress} />
                 <Middle onClick={props.onMiddlePress} label={props.middleLabel} />
                 <Button onClick={props.onRightPress} />
-            </StyledLine>
-            <StyledLine>
+            </div>
+            <div className={classes.line}>
                 <Button onClick={props.onDownPress} />
-            </StyledLine>
-        </StyledPad>
+            </div>
+        </div>
     );
 });
 
 Pad.displayName = "DirectionPad";
-Pad.toString = () => StyledPad.toString();
+Pad.toString = () => SELECTORS.root;
 
-const DirectionPadLineSelector = StyledLine.toString();
+const DirectionPadLineSelector = SELECTORS.line;
 const DirectionPadButtonSelector = Button.toString();
 const DirectionPadMiddleSelector = Middle.toString();
 

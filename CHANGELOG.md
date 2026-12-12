@@ -6,30 +6,27 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [UNRELEASED]
 ### Breaking
 - `Checkbox` no longer accepts the stitches `css` prop; use `className` (e.g. panda's `css()`) or set the `--color` custom property
-- `Choice` no longer accepts the stitches `css` prop; use `className` (e.g. panda's `css()`)
-- `ColorPicker` no longer accepts the stitches `css` prop; use `className` (e.g. panda's `css()`)
-- `Label` no longer accepts the stitches `css` prop; use `className` (e.g. panda's `css()`)
-- `Action` no longer accepts the stitches `css` prop; use `className` (e.g. panda's `css()`)
-- `EqualActions` no longer accepts the stitches `css` prop; use `className` (e.g. panda's `css()`)
+- `Choice`, `ColorPicker`, `Label`, `Action`, `EqualActions` no longer accepts the stitches `css` prop; use `className`
 - `Card` is a regular component now instead of a bare styled `div`; it no longer accepts the stitches `css` prop and cannot be wrapped in `styled()` — use `className` (e.g. panda's `css()`)
 - `Header` no longer accepts the stitches `css` prop nor the `as` prop and cannot be wrapped in `styled()` — use `className` (e.g. panda's `css()`)
-- `HeaderBeforeSelector` and `HeaderAfterSelector` are two different selectors now; stitches deduplicated the identical style definitions, so both used to return the very same class
 - `HeaderIconAction` cannot be wrapped in `styled()` — use `className` (e.g. panda's `css()`)
 - `StickyHeader.Content` is a regular component now instead of a bare styled `div`; it no longer accepts the stitches `css` prop and cannot be wrapped in `styled()` — use `className` (e.g. panda's `css()`)
 - `List`, `List.Item`, `List.Header`, `List.Item.Label` and `List.Item.Value` no longer accept the stitches `css` prop and cannot be wrapped in `styled()` — use `className` (e.g. panda's `css()`); `List.Item.Value` was a bare styled `div` before
 - `List.Item` with `onClick` renders its button with `type="button"`, so it no longer submits a surrounding form
 - `Button` default `type` is now `button`, no longer (browser default) `submit`
+- `DirectionPad` buttons render with `type="button"`, so they no longer submit a surrounding form
 ### Fixed
 - `Choice` no longer accepts the `variant` prop; it did not applied any style, use the `wide` and `unaligned` props instead
 - `Checkbox` checked + disabled has its own (darker) background now, the rule for it never matched
 - `TimePicker` with `withSeconds` no longer overflows
 - `TimePicker` wheels keep the touch momentum of a flick
 - `Action.toString()` matches the link form of the component too; the anchor and the button used to be two separate styled components with two different classes, and the selector only pointed at the button one
+- `HeaderBeforeSelector` and `HeaderAfterSelector` are two different selectors now; stitches deduplicated the identical style definitions, so both used to return the very same class
 - `Header` applies its `background-clip: padding-box` now; the `background` shorthand used to reset it back to `border-box` (no visible difference with the default opaque border)
 - `HeaderIconAction` renders its button with `type="button"`, so it no longer submits a surrounding form
 - `StickyHeader` stories not actually sticking
 ### Dev
-- `Textarea`, `Select`, `TimePicker`, `Checkbox`, `Choice`, `ColorPicker`, `Label`, `Card`, `Header`, `HeaderIconAction`, `StickyHeader`, `List` (with `Item`, `Header`, `Label`, `Value`), `Section` (with `Section.Container` and `SearchContainer`), `Table`, `Button`, `Action`, `EqualActions` moved to Panda.css
+- `Textarea`, `Select`, `TimePicker`, `Checkbox`, `Choice`, `ColorPicker`, `Label`, `Card`, `Header`, `HeaderIconAction`, `StickyHeader`, `List` (with `Item`, `Header`, `Label`, `Value`), `Section` (with `Section.Container` and `SearchContainer`), `Table`, `Button`, `Action`, `EqualActions`, `DirectionPad` moved to Panda.css
 - new `Header` story showing the automatic `EqualActions` wrapping when all children are `Action`s
 - added stitches -> panda migration guide
 
