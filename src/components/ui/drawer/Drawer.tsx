@@ -4,8 +4,9 @@ import { createPortal } from "react-dom";
 import { useForwardedRef } from "@bedrock-layout/use-forwarded-ref";
 import { Timeout } from "oop-timers";
 
+import { cx } from "../../../styled-system/css";
+import { drawer as drawerRecipe } from "../../../styled-system/recipes";
 import { HandleEsc } from "../../utils/HandleEsc";
-import { Content, StyledDrawer, Tint } from "./Drawer.styled";
 
 const RENDER_TIMEOUT = 500;
 const TRANSITION_MS = 300;
@@ -197,6 +198,8 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>((props, ref) => {
         };
     }, [props.isOpen, scaleContent, scaleSelectors, scaleSelectorsMode]);
 
+    const classes = drawerRecipe();
+
     const from = props.from ?? "bottom";
     const style = {
         ...getStaticStyle(from, props.size),
@@ -233,19 +236,20 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>((props, ref) => {
         <>
             {/* eslint-disable-next-line react/jsx-no-leaked-render */}
             {hasOverlay && (
-                <Tint
+                <div
+                    className={classes.tint}
                     style={tintStyle}
                     onClick={handleOverlayClick}
                     aria-hidden={true}
                 />
             )}
-            <StyledDrawer className={props.className} style={style} ref={drawerRef}>
+            <div className={cx(classes.root, props.className)} style={style} ref={drawerRef}>
                 {esc}
-                <Content>
+                <div className={classes.content}>
                     {/* eslint-disable-next-line react/jsx-no-leaked-render */}
                     {shouldRender && props.children}
-                </Content>
-            </StyledDrawer>
+                </div>
+            </div>
         </>
     );
 
@@ -258,9 +262,11 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>((props, ref) => {
 });
 
 Drawer.displayName = "Drawer";
-Drawer.toString = () => StyledDrawer.toString();
+// slot classes are deterministic (`className` in Drawer.recipe.ts), which keeps the selector
+// exports plain strings instead of runtime-generated hashes
+Drawer.toString = () => ".rm-drawer__root";
 
-const DrawerContentSelector = Content.toString();
+const DrawerContentSelector = ".rm-drawer__content";
 
 export { Drawer, DrawerContentSelector };
 export type { DrawerProps, DrawerFrom };

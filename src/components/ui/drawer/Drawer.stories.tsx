@@ -3,7 +3,7 @@ import React, { useCallback, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { DrawerProps } from "./Drawer";
 
-import { styled } from "../../../theme";
+import { css } from "../../../styled-system/css";
 import { Section } from "../../layout/section/Section";
 import { Button } from "../button/Button";
 import { Drawer } from "./Drawer";
@@ -196,10 +196,8 @@ const WithLongContent: Story = {
     },
 };
 
-const CustomStyledDrawer = styled(Drawer, {
-    "&&": {
-        background: "linear-gradient(to bottom, #c5f7fa, #63cfe2)",
-    },
+const customDrawerClass = css({
+    background: "linear-gradient(to bottom, #c5f7fa, #63cfe2)",
 });
 
 /**
@@ -219,13 +217,13 @@ const CustomStyled: Story = {
 
         return (
             <div style={{ padding: "20px" }}>
-                <CustomStyledDrawer {...args as PlaygroundArgs} isOpen={isOpen} onClose={handleClose}>
+                <Drawer {...args as PlaygroundArgs} className={customDrawerClass} isOpen={isOpen} onClose={handleClose}>
                     <div style={{ padding: "20px" }}>
                         <h2>Custom Styled Drawer</h2>
                         <p>This drawer has custom styling with a gradient background</p>
                         <Button onClick={handleClose}>Close Drawer</Button>
                     </div>
-                </CustomStyledDrawer>
+                </Drawer>
                 <Button onClick={handleToggleOpen}>
                     {isOpen ? "Close Custom Drawer" : "Open Custom Drawer"}
                 </Button>
