@@ -1,14 +1,22 @@
 import React, { forwardRef } from "react";
 
-import type { ThemeCSS } from "../../../theme";
-
+import { cx } from "../../../styled-system/css";
+import { equalactions as equalActionsRecipe } from "../../../styled-system/recipes";
 import { Action } from "./Action";
-import { StyledEqualActions } from "./EqualActions.styled";
 
 type EqualActionsProps = {
     className?: string;
     mode?: "horizontal" | "vertical";
     children: React.ReactNode;
+};
+
+// the count is only known at render time, so it can not live in the recipe
+type CountStyle = React.CSSProperties & { "--actions-count"?: number | undefined };
+
+// slot class is deterministic (`className` in EqualActions.recipe.ts), which keeps the selector
+// export a plain string instead of a runtime-generated hash
+const SELECTORS = {
+    root: ".rm-equalactions__root",
 };
 
 const EqualActions = forwardRef<HTMLDivElement, EqualActionsProps>((props, ref) => {
@@ -18,26 +26,26 @@ const EqualActions = forwardRef<HTMLDivElement, EqualActionsProps>((props, ref) 
         }
     });
 
-    const style: ThemeCSS = {
+    const style: CountStyle = {
         "--actions-count": React.Children.count(props.children),
     };
 
     const isVertical = props.mode === "vertical";
+    const classes = equalActionsRecipe(isVertical ? { vertical: true } : {});
 
     return (
-        <StyledEqualActions
-            className={props.className}
-            vertical={isVertical}
-            css={style}
+        <div
+            className={cx(classes.root, props.className)}
+            style={style}
             ref={ref}
         >
             {props.children}
-        </StyledEqualActions>
+        </div>
     );
 });
 
 EqualActions.displayName = "EqualActions";
-EqualActions.toString = () => StyledEqualActions.toString();
+EqualActions.toString = () => SELECTORS.root;
 
 export { EqualActions };
 export type { EqualActionsProps };

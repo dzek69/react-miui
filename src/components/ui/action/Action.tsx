@@ -3,11 +3,11 @@ import React, { forwardRef } from "react";
 import { omit } from "@ezez/utils";
 
 import type { ReactNode } from "react";
-import type { ThemeCSS } from "../../../theme";
 import type { ICON } from "../../icons/Icon";
 
+import { cx } from "../../../styled-system/css";
+import { action as actionRecipe } from "../../../styled-system/recipes";
 import { Icon } from "../../icons/Icon";
-import { Anchor, Badge, Button, StyledAction } from "./Action.styled";
 
 interface LinkProps { // @TODO extract? - same on list item
     href: string;
@@ -38,7 +38,7 @@ type ButtonProps = {
     /**
      * If action should be a button provide `onClick` handler
      */
-    type?: React.ComponentProps<typeof Button>["type"];
+    type?: React.ComponentPropsWithoutRef<"button">["type"];
 };
 
 type CommonProps = {
@@ -58,14 +58,18 @@ type CommonProps = {
      * Custom class name
      */
     className?: string;
-    /**
-     * Custom CSS
-     */
-    css?: ThemeCSS;
     badge?: ReactNode;
 };
 
 type Props = (NativeLinkProps | RouterLinkProps | ButtonProps) & CommonProps;
+
+// slot classes are deterministic (`className` in Action.recipe.ts), which keeps the selector
+// exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    control: ".rm-action__control",
+    circle: ".rm-action__circle",
+    badge: ".rm-action__badge",
+};
 
 /**
  * Action is a round-shaped button or a link, usually used at headers/toolbars.
@@ -73,11 +77,12 @@ type Props = (NativeLinkProps | RouterLinkProps | ButtonProps) & CommonProps;
  * Its label is displayed below the circular shape.
  */
 const Action = forwardRef<HTMLAnchorElement | HTMLButtonElement, Props>((props, ref) => { // eslint-disable-line max-lines-per-function
-    const { icon, label, css, ..._restProps } = props;
+    const { icon, label, ..._restProps } = props;
     const restProps = omit(
         _restProps as Record<string, unknown>, ["to", "Link", "href", "type"],
-    ) as Omit<Props, "to" | "Link" | "href" | "type" | "icon" | "label" | "css">;
-    const maybeCss = css ? { css } : {};
+    ) as Omit<Props, "to" | "Link" | "href" | "type" | "icon" | "label">;
+
+    const classes = actionRecipe();
 
     let iconElem: ReactNode = icon;
     if (typeof icon === "string") {
@@ -88,7 +93,9 @@ const Action = forwardRef<HTMLAnchorElement | HTMLButtonElement, Props>((props, 
 
     const content = (
         <>
-            <StyledAction>{props.badge ? <Badge>{props.badge}</Badge> : null}{iconElem}</StyledAction>
+            <div className={classes.circle}>
+                {props.badge ? <div className={classes.badge}>{props.badge}</div> : null}{iconElem}
+            </div>
             {labelElem}
         </>
     );
@@ -100,46 +107,44 @@ const Action = forwardRef<HTMLAnchorElement | HTMLButtonElement, Props>((props, 
 
         return (
             <props.Link href={props.to} {...restProps}>
-                <Anchor ref={ref as React.Ref<HTMLAnchorElement>} className={props.className} {...maybeCss}>
+                <a ref={ref as React.Ref<HTMLAnchorElement>} className={cx(classes.control, props.className)}>
                     {content}
-                </Anchor>
+                </a>
             </props.Link>
         );
     }
 
     if ("href" in props) {
         return (
-            <Anchor
+            <a
                 ref={ref as React.Ref<HTMLAnchorElement>}
                 href={props.href}
-                className={props.className}
+                className={cx(classes.control, props.className)}
                 {...restProps}
-                {...maybeCss}
             >
                 {content}
-            </Anchor>
+            </a>
         );
     }
 
     return (
 
-        <Button
+        <button
             ref={ref as React.Ref<HTMLButtonElement>}
             onClick={props.onClick}
-            className={props.className}
-            {...maybeCss}
+            className={cx(classes.control, props.className)}
             type={props.type ?? "button"}
         >
             {content}
-        </Button>
+        </button>
     );
 });
 
 Action.displayName = "Action";
-Action.toString = () => Button.toString();
+Action.toString = () => SELECTORS.control;
 
-const ActionCircleSelector = StyledAction.toString();
-const ActionBadgeSelector = Badge.toString();
+const ActionCircleSelector = SELECTORS.circle;
+const ActionBadgeSelector = SELECTORS.badge;
 
 export { Action, ActionCircleSelector, ActionBadgeSelector };
 

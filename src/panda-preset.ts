@@ -20,6 +20,8 @@ import { listRecipe } from "./components/layout/list/List.recipe";
 import { listValueRecipe } from "./components/layout/list/Value.recipe";
 import { sectionRecipe } from "./components/layout/section/Section.recipe";
 import { tableRecipe } from "./components/layout/table/Table.recipe";
+import { actionRecipe } from "./components/ui/action/Action.recipe";
+import { equalActionsRecipe } from "./components/ui/action/EqualActions.recipe";
 import { buttonRecipe } from "./components/ui/button/Button.recipe";
 import { darkTheme, theme } from "./theme";
 
@@ -87,6 +89,8 @@ const reactMiuiPreset = {
                 section: sectionRecipe,
                 table: tableRecipe,
                 button: buttonRecipe,
+                action: actionRecipe,
+                equalactions: equalActionsRecipe,
             },
         },
     },
