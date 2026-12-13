@@ -37,7 +37,7 @@ const StyledHeader = styled(Header, { base: { … } }, { forwardProps: ["positio
 |------------|-------------------------------------------------------------|
 | `position` | `Header`, `StickyHeader`, `StickyHeader.Content`, `Modal`   |
 | `inset`    | `List`, `List.Item`, `List.Header`                          |
-| `color`    | `Checkbox`, `Loader`                                        |
+| `color`    | `Checkbox`, `Loader`, `FullLoader`, `PopLoader`             |
 | `content`  | `Tooltip`                                                   |
 | `outline`  | `Button`                                                    |
 

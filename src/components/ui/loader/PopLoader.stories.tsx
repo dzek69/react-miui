@@ -2,7 +2,7 @@ import React from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { styled } from "../../../theme";
+import { css } from "../../../styled-system/css";
 import { PopLoader } from "./PopLoader";
 
 const meta: Meta = {
@@ -13,7 +13,7 @@ const meta: Meta = {
 
 type Story = StoryObj<typeof PopLoader>;
 
-const Container = styled("div", {
+const containerClass = css({
     border: "1px solid black", background: "#ddd", width: 300, height: 300, position: "relative",
 });
 
@@ -21,11 +21,11 @@ const Primary: Story = {
     args: {},
     render: () => {
         return (
-            <Container>
+            <div className={containerClass}>
                 <PopLoader />
                 content, content,<br />
                 content, content
-            </Container>
+            </div>
         );
     },
 };

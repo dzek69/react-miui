@@ -2,22 +2,15 @@ import React, { forwardRef } from "react";
 
 import type { LoaderProps } from "./Loader";
 
-import { styled } from "../../../theme";
+import { cx } from "../../../styled-system/css";
+import { poploader as popLoaderRecipe } from "../../../styled-system/recipes";
 import { Loader } from "./Loader";
 
-const Container = styled("div", {
-    position: "absolute",
-    right: 20,
-    top: 20,
-    background: "$background",
-    border: "1px solid $toolbarBorder",
-    borderRadius: 666,
-    padding: 10,
-});
-
-const BlockLoader = styled(Loader, {
-    display: "block",
-});
+// slot class is deterministic (`className` in PopLoader.recipe.ts), which keeps the selector
+// export a plain string instead of a runtime-generated hash
+const SELECTORS = {
+    root: ".rm-poploader__root",
+};
 
 /**
  * Loader that renders in the top right corner.
@@ -26,10 +19,16 @@ const BlockLoader = styled(Loader, {
  * Requires a parent with `position: relative`.
  */
 const PopLoader = forwardRef<HTMLDivElement, LoaderProps>(({ className, ...props }, ref) => {
-    return <Container ref={ref} className={className}><BlockLoader size={"1rem"} {...props} /></Container>;
+    const classes = popLoaderRecipe();
+
+    return (
+        <div ref={ref} className={cx(classes.root, className)}>
+            <Loader className={classes.loader} size={"1rem"} {...props} />
+        </div>
+    );
 });
 
 PopLoader.displayName = "PopLoader";
-PopLoader.toString = () => Container.toString();
+PopLoader.toString = () => SELECTORS.root;
 
 export { PopLoader };
