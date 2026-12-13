@@ -1,0 +1,59 @@
+name: Build Storybook and push to ezez.dev
+
+on:
+  push:
+    branches: [ master ]
+
+env:
+  PROJECT_NAME: react-miui
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Build Storybook
+        run: |
+          VER=$(jq -r .version ./package.json)
+          echo Detected version: $VER
+          if [[ "$VER" == *"+"* ]]; then echo "WIP/+ version detected, skipping"; exit 1; fi
+          pnpm install --frozen-lockfile
+          pnpm run build:storybook
+          echo "APP_VERSION=$VER" >> "$GITHUB_ENV"
+          cat $GITHUB_ENV
+
+      - name: Install rclone
+        run: sudo apt-get update && sudo apt-get install -y rclone
+
+      - name: Deploy Storybook (versioned + latest)
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.DOCS_SERVER_PRIVATE_KEY }}
+          REMOTE_HOST: ${{ secrets.DOCS_SERVER_HOST }}
+          REMOTE_USER: ${{ secrets.DOCS_SERVER_USER }}
+          REMOTE_PORT: ${{ secrets.DOCS_SERVER_PORT }}
+        run: |
+          mkdir -p ~/.ssh
+          umask 077
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          ssh-keyscan -p "$REMOTE_PORT" "$REMOTE_HOST" > ~/.ssh/known_hosts
+
+          export RCLONE_CONFIG_DOCS_TYPE=sftp
+          export RCLONE_CONFIG_DOCS_HOST="$REMOTE_HOST"
+          export RCLONE_CONFIG_DOCS_PORT="$REMOTE_PORT"
+          export RCLONE_CONFIG_DOCS_USER="$REMOTE_USER"
+          export RCLONE_CONFIG_DOCS_KEY_FILE=$HOME/.ssh/deploy_key
+          export RCLONE_CONFIG_DOCS_KNOWN_HOSTS_FILE=$HOME/.ssh/known_hosts
+
+          rclone sync storybook-static "DOCS:/docs/$PROJECT_NAME/$APP_VERSION/storybook" -v
+          rclone sync storybook-static "DOCS:/docs/$PROJECT_NAME/latest/storybook" -v
