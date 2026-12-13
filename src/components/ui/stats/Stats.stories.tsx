@@ -2,15 +2,9 @@ import React from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { darkTheme, styled } from "../../../theme";
-import { Div } from "../../native";
-import {
-    Stats,
-    StatsItemSelector,
-    StatsLabelSelector,
-    StatsSeparatorSelector,
-    StatsValueSelector,
-} from "./Stats";
+import { css } from "../../../styled-system/css";
+import { darkTheme } from "../../../theme";
+import { Stats } from "./Stats";
 
 const sampleStats = [
     {
@@ -26,6 +20,25 @@ const sampleStats = [
         value: "14h 32m",
     },
 ];
+
+const darkWrapperClass = css({
+    background: "background",
+    padding: "20px",
+});
+
+const greenWrapperClass = css({
+    background: "green1Darker",
+    height: "200px",
+    display: "flex",
+    alignItems: "flex-end",
+});
+
+const lightWrapperClass = css({
+    background: "activeBg",
+    height: "200px",
+    display: "flex",
+    alignItems: "flex-end",
+});
 
 const meta: Meta<typeof Stats> = {
     title: "UI/Stats",
@@ -69,15 +82,9 @@ const Unstyled: Story = {
  */
 const UnstyledDarkTheme: Story = {
     render: (args) => (
-        <Div
-            className={darkTheme.toString()}
-            css={{
-                background: "$background",
-                padding: "20px",
-            }}
-        >
+        <div className={`${darkTheme.toString()} ${darkWrapperClass}`}>
             <Stats {...args} />
-        </Div>
+        </div>
     ),
 };
 
@@ -90,16 +97,9 @@ const ForcedLight: Story = {
         variant: "light",
     },
     render: (args) => (
-        <Div
-            css={{
-                background: "$green1Darker",
-                height: "200px",
-                display: "flex",
-                alignItems: "flex-end",
-            }}
-        >
+        <div className={greenWrapperClass}>
             <Stats {...args} />
-        </Div>
+        </div>
     ),
 };
 
@@ -112,16 +112,9 @@ const ForcedDark: Story = {
         variant: "dark",
     },
     render: (args) => (
-        <Div
-            css={{
-                background: "$activeBg",
-                height: "200px",
-                display: "flex",
-                alignItems: "flex-end",
-            }}
-        >
+        <div className={lightWrapperClass}>
             <Stats {...args} />
-        </Div>
+        </div>
     ),
 };
 
@@ -144,23 +137,16 @@ const WithMoreItems: Story = {
         variant: "light",
     },
     render: (args) => (
-        <Div
-            css={{
-                background: "$green1Darker",
-                height: "200px",
-                display: "flex",
-                alignItems: "flex-end",
-            }}
-        >
+        <div className={greenWrapperClass}>
             <Stats {...args} />
-        </Div>
+        </div>
     ),
 };
 
 /**
  * Custom styled variant of the Stats component with a different color scheme.
  */
-const CustomStyledStats = styled(Stats, {
+const customStatsClass = css({
     "--stats-border": "1px solid rgba(0, 0, 100, 0.2)",
     "--stats-bg": "linear-gradient(to bottom, rgba(100, 149, 237, 0.1), rgba(100, 149, 237, 0.2))",
     "--stats-value-color": "#1a237e",
@@ -169,23 +155,24 @@ const CustomStyledStats = styled(Stats, {
     "borderRadius": "8px 8px 0 0",
     "boxShadow": "0 -2px 10px rgba(0, 0, 0, 0.05)",
 
-    // Target specific subcomponents
-    [`& ${StatsValueSelector}`]: {
+    // the parts are targeted through the class names the component exposes (`StatsValueSelector` etc.),
+    // spelled out here because panda can only extract literal selectors
+    "& .rm-stats__value": {
         fontSize: "1.5rem",
         fontWeight: "bold",
     },
 
-    [`& ${StatsLabelSelector}`]: {
+    "& .rm-stats__label": {
         textTransform: "uppercase",
         letterSpacing: "0.05em",
         fontSize: "0.8rem",
     },
 
-    [`& ${StatsSeparatorSelector}`]: {
+    "& .rm-stats__separator": {
         borderLeft: "2px dotted rgba(0, 0, 100, 0.2)",
     },
 
-    [`& ${StatsItemSelector}`]: {
+    "& .rm-stats__item": {
         "transition": "transform 0.2s ease",
 
         "&:hover": {
@@ -208,7 +195,7 @@ const CustomStyled: Story = {
                 alignItems: "flex-end",
             }}
         >
-            <CustomStyledStats stats={args.stats} />
+            <Stats className={customStatsClass} stats={args.stats} />
         </div>
     ),
 };
