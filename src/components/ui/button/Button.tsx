@@ -31,8 +31,6 @@ const Button = forwardRef<HTMLButtonElement, Props>((props, ref) => {
     });
 
     return (
-        // defaults to `type="button"` — a bare <button> submits its form, which is almost never
-        // what is wanted; `rest` is spread after, so passing `type="submit"` still wins
         <button
             type={"button"}
             ref={innerRef}
