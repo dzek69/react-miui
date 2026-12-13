@@ -1,11 +1,17 @@
 import React, { Component, createRef } from "react";
 
-import type { ThemeCSS } from "../../../theme";
-
+import { cx } from "../../../styled-system/css";
+import { pop as popRecipe } from "../../../styled-system/recipes";
 import { HandleEsc } from "../../utils/HandleEsc";
 import { OnButtonClick } from "./OnButtonClick";
-import { List, Overlay } from "./Pop.styled";
 import { PopOption } from "./PopOption";
+
+// slot classes are deterministic (`className` in Pop.recipe.ts), which keeps the selector
+// exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    overlay: ".rm-pop__overlay",
+    list: ".rm-pop__list",
+};
 
 interface Props {
     open: boolean;
@@ -132,7 +138,8 @@ class Pop extends Component<Props, State> {
     };
 
     public override render() {
-        const style: ThemeCSS = {};
+        const classes = popRecipe();
+        const style: React.CSSProperties = {};
 
         if (this.state.vertical === "top") {
             style.top = this.state.y;
@@ -156,21 +163,25 @@ class Pop extends Component<Props, State> {
         const esc = closeOnEsc && <HandleEsc onPress={this.handleEsc} />;
 
         return (
-            <Overlay className={this.props.className} ref={this.rootRef} onClick={this.handleOverlayClick}>
+            <div
+                className={cx(classes.overlay, this.props.className)}
+                ref={this.rootRef}
+                onClick={this.handleOverlayClick}
+            >
                 {esc}
                 <OnButtonClick onClick={this.handleEsc}>
-                    <List css={style}>
+                    <ul className={classes.list} style={style}>
                         {this.props.children}
-                    </List>
+                    </ul>
                 </OnButtonClick>
-            </Overlay>
+            </div>
         );
     }
 }
 
-Pop.toString = () => Overlay.toString();
+Pop.toString = () => SELECTORS.overlay;
 
-const PopOverlaySelector = Overlay.toString();
-const PopListSelector = List.toString();
+const PopOverlaySelector = SELECTORS.overlay;
+const PopListSelector = SELECTORS.list;
 
 export { Pop, PopOverlaySelector, PopListSelector };

@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `List.Item` with `onClick` renders its button with `type="button"`, so it no longer submits a surrounding form
 - `Button` default `type` is now `button`, no longer (browser default) `submit`
 - `DirectionPad` buttons render with `type="button"`, so they no longer submit a surrounding form
+- `Pop.Option` renders its button with `type="button"`, so it no longer submits a surrounding form
 - `ModalButtons.Button` default `type` is now `button`, no longer (browser default) `submit`
 - `KeyValue` items with `onClick` render their button with `type="button"`, so it no longer submits a surrounding form
 ### Fixed
@@ -33,7 +34,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `HeaderIconAction` renders its button with `type="button"`, so it no longer submits a surrounding form
 - `StickyHeader` stories not actually sticking
 ### Dev
-- `Textarea`, `Select`, `TimePicker`, `Checkbox`, `Choice`, `ColorPicker`, `Label`, `Card`, `Header`, `HeaderIconAction`, `StickyHeader`, `List` (with `Item`, `Header`, `Label`, `Value`), `Section` (with `Section.Container` and `SearchContainer`), `Table`, `Button`, `Action`, `EqualActions`, `DirectionPad`, `Drawer`, `KeyValue`, `Line`, `FullLoader`, `PopLoader`, `Message`, `Modal` (with `Modal.RemovePadding`), `ModalButtons` moved to Panda.css
+- `Textarea`, `Select`, `TimePicker`, `Checkbox`, `Choice`, `ColorPicker`, `Label`, `Card`, `Header`, `HeaderIconAction`, `StickyHeader`, `List` (with `Item`, `Header`, `Label`, `Value`), `Section` (with `Section.Container` and `SearchContainer`), `Table`, `Button`, `Action`, `EqualActions`, `DirectionPad`, `Drawer`, `KeyValue`, `Line`, `FullLoader`, `PopLoader`, `Message`, `Modal` (with `Modal.RemovePadding`), `ModalButtons`, `Pop` (with `Pop.Option`) moved to Panda.css
 - new `Header` story showing the automatic `EqualActions` wrapping when all children are `Action`s
 - added stitches -> panda migration guide
 
