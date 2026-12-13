@@ -29,6 +29,7 @@ import { keyValueRecipe } from "./components/ui/keyValue/KeyValue.recipe";
 import { lineRecipe } from "./components/ui/line/Line.recipe";
 import { fullLoaderRecipe } from "./components/ui/loader/FullLoader.recipe";
 import { popLoaderRecipe } from "./components/ui/loader/PopLoader.recipe";
+import { messageRecipe } from "./components/ui/message/Message.recipe";
 import { darkTheme, theme } from "./theme";
 
 // During the stitches -> panda migration the stitches theme stays the single source of truth;
@@ -103,6 +104,7 @@ const reactMiuiPreset = {
                 line: lineRecipe,
                 fullloader: fullLoaderRecipe,
                 poploader: popLoaderRecipe,
+                message: messageRecipe,
             },
         },
     },

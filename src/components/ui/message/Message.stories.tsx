@@ -2,7 +2,7 @@ import React from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { styled } from "../../../theme";
+import { css } from "../../../styled-system/css";
 import { Message } from "./Message";
 
 const meta: Meta<typeof Message> = {
@@ -32,7 +32,7 @@ const Primary: Story = {
     },
 };
 
-const Container = styled("div", {
+const containerClass = css({
     display: "flex",
     flexDirection: "column",
     gap: 10,
@@ -40,7 +40,7 @@ const Container = styled("div", {
 
 const MultipleAtOnce: Story = {
     render: () => (
-        <Container>
+        <div className={containerClass}>
             <Message type={"warning"}>Files will be deleted after 30 days.</Message>
             <Message type={"error"}>Files cannot be deleted.</Message>
             <Message type={"info"}>These files got deleted.</Message>
@@ -48,7 +48,7 @@ const MultipleAtOnce: Story = {
             <Message type={"warning"} variant={"box"}>Files will be deleted after 30 days.</Message>
             <Message type={"error"} variant={"box"}>Files cannot be deleted.</Message>
             <Message type={"info"} variant={"box"}>These files got deleted.</Message>
-        </Container>
+        </div>
     ),
 };
 
