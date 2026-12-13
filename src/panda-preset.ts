@@ -36,6 +36,7 @@ import { popRecipe } from "./components/ui/pop/Pop.recipe";
 import { progressRecipe } from "./components/ui/progress/Progress.recipe";
 import { statsRecipe } from "./components/ui/stats/Stats.recipe";
 import { selectorRecipe } from "./components/ui/tabs/Selector.recipe";
+import { toolButtonRecipe } from "./components/ui/toolButton/ToolButton.recipe";
 import { darkTheme, theme } from "./theme";
 
 // During the stitches -> panda migration the stitches theme stays the single source of truth;
@@ -134,6 +135,7 @@ const reactMiuiPreset = {
                 progress: progressRecipe,
                 stats: statsRecipe,
                 selector: selectorRecipe,
+                toolbutton: toolButtonRecipe,
             },
         },
     },

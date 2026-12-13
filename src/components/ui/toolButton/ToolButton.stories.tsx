@@ -2,8 +2,11 @@ import React from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Div } from "../../native";
+import { css } from "../../../styled-system/css";
 import { ToolButton } from "./ToolButton";
+
+const darkBackgroundClass = css({ background: "blue5", padding: "50px" });
+const lightBackgroundClass = css({ background: "white", padding: "50px" });
 
 const meta: Meta = {
     title: "Components/UI/ToolButton",
@@ -28,9 +31,9 @@ const Primary: Story = {
     },
     render: args => {
         return (
-            <Div css={{ background: args.variant === "secondaryOnLight" ? "white" : "$blue5", padding: 50 }}>
+            <div className={args.variant === "secondaryOnLight" ? lightBackgroundClass : darkBackgroundClass}>
                 <ToolButton {...args} />
-            </Div>
+            </div>
         );
     },
 };
