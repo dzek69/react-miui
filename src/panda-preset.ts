@@ -25,6 +25,7 @@ import { equalActionsRecipe } from "./components/ui/action/EqualActions.recipe";
 import { buttonRecipe } from "./components/ui/button/Button.recipe";
 import { directionPadRecipe } from "./components/ui/directionPad/Pad.recipe";
 import { drawerRecipe } from "./components/ui/drawer/Drawer.recipe";
+import { keyValueRecipe } from "./components/ui/keyValue/KeyValue.recipe";
 import { darkTheme, theme } from "./theme";
 
 // During the stitches -> panda migration the stitches theme stays the single source of truth;
@@ -95,6 +96,7 @@ const reactMiuiPreset = {
                 equalactions: equalActionsRecipe,
                 directionpad: directionPadRecipe,
                 drawer: drawerRecipe,
+                keyvalue: keyValueRecipe,
             },
         },
     },

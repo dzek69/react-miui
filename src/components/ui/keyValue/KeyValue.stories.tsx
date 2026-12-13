@@ -4,9 +4,9 @@ import { omit } from "@ezez/utils";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { styled } from "../../../theme";
+import { css } from "../../../styled-system/css";
 import { ICON, Icon } from "../../icons/Icon";
-import { KeyValue, KeyValueIconSelector, KeyValueKeySelector, KeyValueValueSelector } from "./KeyValue";
+import { KeyValue } from "./KeyValue";
 
 const meta: Meta<typeof KeyValue> = {
     title: "UI/KeyValue",
@@ -19,30 +19,29 @@ const meta: Meta<typeof KeyValue> = {
 
 type Story = StoryObj<typeof KeyValue>;
 
-// Create custom styled variants of the KeyValue component
-const StyledKeyValue = styled(KeyValue, {
+// the parts are targeted through the class names the component exposes (`KeyValueKeySelector`,
+// `KeyValueValueSelector`, `KeyValueIconSelector`); they are spelled out here because panda can
+// only extract literal selectors
+const customKeyValueClass = css({
     "--kv-background-color": "#f5f5f5",
     "--kv-border-color": "#ddd",
     "--kv-hover-background-color": "#e8e8e8",
     "borderRadius": "8px",
     "boxShadow": "0 2px 4px rgba(0,0,0,0.05)",
 
-    // Target the Key subcomponent using the exported selector
-    [`& ${KeyValueKeySelector}`]: {
+    "& .rm-keyvalue__key": {
         fontFamily: "serif",
         fontStyle: "italic",
-        color: "$blue1",
+        color: "blue1",
     },
 
-    // Target the Value subcomponent using the exported selector
-    [`& ${KeyValueValueSelector}`]: {
+    "& .rm-keyvalue__value": {
         fontWeight: "bold",
-        color: "$green1",
+        color: "green1",
     },
 
-    // Target the Icon subcomponent using the exported selector
-    [`& ${KeyValueIconSelector}`]: {
-        color: "$orange1",
+    "& .rm-keyvalue__icon": {
+        color: "orange1",
     },
 });
 
@@ -120,7 +119,7 @@ const SingleColumn: Story = {
 };
 
 /**
- * Custom styled variant using the styled() function to create a component with:
+ * Custom styled variant, restyled through `className`, with:
  * - Custom background and border colors
  * - Serif font for keys with italic styling and blue color
  * - Bold values with green color
@@ -129,7 +128,8 @@ const SingleColumn: Story = {
  */
 const CustomStyled: Story = {
     render: (args) => (
-        <StyledKeyValue
+        <KeyValue
+            className={customKeyValueClass}
             items={items}
             valueFirst={true}
             cols={2}

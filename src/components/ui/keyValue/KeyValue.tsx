@@ -2,14 +2,8 @@ import React, { forwardRef } from "react";
 
 import type { ReactElement } from "react";
 
-import {
-    Container,
-    Icon,
-    Item,
-    Key,
-    KeyValuePair,
-    Value,
-} from "./KeyValue.styled";
+import { cx } from "../../../styled-system/css";
+import { keyvalue as keyValueRecipe } from "../../../styled-system/recipes";
 
 type KeyValueProps = {
     items: Array<{ key?: React.ReactNode; value?: React.ReactNode; icon?: React.ReactNode; onClick?: () => void }>;
@@ -20,8 +14,27 @@ type KeyValueProps = {
 
 const DEFAULT_COLS = 2;
 
+// slot classes are deterministic (`className` in KeyValue.recipe.ts), which keeps the selector
+// exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    root: ".rm-keyvalue__root",
+    item: ".rm-keyvalue__item",
+    pair: ".rm-keyvalue__pair",
+    key: ".rm-keyvalue__key",
+    value: ".rm-keyvalue__value",
+    icon: ".rm-keyvalue__icon",
+};
+
+const itemClass = (isFirstRow: boolean, isFirstCol: boolean) => {
+    return keyValueRecipe({
+        ...(isFirstRow ? {} : { notFirstRow: true }),
+        ...(isFirstCol ? {} : { notFirstCol: true }),
+    }).item;
+};
+
 const KeyValue = forwardRef<HTMLDivElement, KeyValueProps>((props, ref) => {
     const cols = props.cols ?? DEFAULT_COLS;
+    const classes = keyValueRecipe();
 
     const items: ReactElement[] = props.items.map((value, key) => {
         // eslint-disable-next-line @typescript-eslint/no-magic-numbers
@@ -31,26 +44,27 @@ const KeyValue = forwardRef<HTMLDivElement, KeyValueProps>((props, ref) => {
         const isFirstRow = key < cols;
         const isFirstCol = (key % cols) === 0;
 
-        const kvKey = value.key != null ? <Key>{value.key}</Key> : null;
-        const kvValue = value.value != null ? <Value>{value.value}</Value> : null;
+        const kvKey = value.key != null ? <div className={classes.key}>{value.key}</div> : null;
+        const kvValue = value.value != null ? <div className={classes.value}>{value.value}</div> : null;
 
         const keyValue = (
-            <KeyValuePair>
+            <div className={classes.pair}>
                 {props.valueFirst ? kvValue : kvKey}{!props.valueFirst ? kvValue : kvKey}
-            </KeyValuePair>
+            </div>
         );
-        const icon = value.icon != null ? <Icon>{value.icon}</Icon> : null;
+        const icon = value.icon != null ? <div className={classes.icon}>{value.icon}</div> : null;
 
-        const component = value.onClick ? "button" : "div";
-        return React.createElement(Item, {
+        const className = itemClass(isFirstRow, isFirstCol);
+        // a bare <button> submits its form, so the clickable variant is an explicit `type="button"`
+        return value.onClick
+            ? (
+                // eslint-disable-next-line react/no-array-index-key
+                <button key={key} type={"button"} style={style} className={className} onClick={value.onClick}>
+                    {icon}{keyValue}
+                </button>
+            )
             // eslint-disable-next-line react/no-array-index-key
-            key,
-            style,
-            // @ts-expect-error idk why ts can't figure it out, but it works
-            as: component,
-            notFirstRow: !isFirstRow,
-            notFirstCol: !isFirstCol,
-        }, <>{icon}{keyValue}</>);
+            : <div key={key} style={style} className={className}>{icon}{keyValue}</div>;
     });
 
     const rest = items.length % cols;
@@ -64,25 +78,25 @@ const KeyValue = forwardRef<HTMLDivElement, KeyValueProps>((props, ref) => {
         const firstCol = (items.length % cols) === 0;
 
         items.push(
-            <Item key={"extra"} css={style} notFirstCol={!firstCol} notFirstRow={!firstRow} />,
+            <div key={"extra"} style={style} className={itemClass(firstRow, firstCol)} />,
         );
     }
 
     return (
-        <Container className={props.className} ref={ref}>
+        <div className={cx(classes.root, props.className)} ref={ref}>
             {items}
-        </Container>
+        </div>
     );
 });
 
 KeyValue.displayName = "KeyValue";
-KeyValue.toString = () => Container.toString();
+KeyValue.toString = () => SELECTORS.root;
 
-const KeyValueItemSelector = Item.toString();
-const KeyValuePairSelector = KeyValuePair.toString();
-const KeyValueKeySelector = Key.toString();
-const KeyValueValueSelector = Value.toString();
-const KeyValueIconSelector = Icon.toString();
+const KeyValueItemSelector = SELECTORS.item;
+const KeyValuePairSelector = SELECTORS.pair;
+const KeyValueKeySelector = SELECTORS.key;
+const KeyValueValueSelector = SELECTORS.value;
+const KeyValueIconSelector = SELECTORS.icon;
 
 export {
     KeyValue,

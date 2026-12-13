@@ -15,18 +15,20 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `List.Item` with `onClick` renders its button with `type="button"`, so it no longer submits a surrounding form
 - `Button` default `type` is now `button`, no longer (browser default) `submit`
 - `DirectionPad` buttons render with `type="button"`, so they no longer submit a surrounding form
+- `KeyValue` items with `onClick` render their button with `type="button"`, so it no longer submits a surrounding form
 ### Fixed
 - `Choice` no longer accepts the `variant` prop; it did not applied any style, use the `wide` and `unaligned` props instead
 - `Checkbox` checked + disabled has its own (darker) background now, the rule for it never matched
 - `TimePicker` with `withSeconds` no longer overflows
 - `TimePicker` wheels keep the touch momentum of a flick
+- `KeyValue` item `onClick` is actually called now, it was never attached to the rendered button
 - `Action.toString()` matches the link form of the component too; the anchor and the button used to be two separate styled components with two different classes, and the selector only pointed at the button one
 - `HeaderBeforeSelector` and `HeaderAfterSelector` are two different selectors now; stitches deduplicated the identical style definitions, so both used to return the very same class
 - `Header` applies its `background-clip: padding-box` now; the `background` shorthand used to reset it back to `border-box` (no visible difference with the default opaque border)
 - `HeaderIconAction` renders its button with `type="button"`, so it no longer submits a surrounding form
 - `StickyHeader` stories not actually sticking
 ### Dev
-- `Textarea`, `Select`, `TimePicker`, `Checkbox`, `Choice`, `ColorPicker`, `Label`, `Card`, `Header`, `HeaderIconAction`, `StickyHeader`, `List` (with `Item`, `Header`, `Label`, `Value`), `Section` (with `Section.Container` and `SearchContainer`), `Table`, `Button`, `Action`, `EqualActions`, `DirectionPad`, `Drawer` moved to Panda.css
+- `Textarea`, `Select`, `TimePicker`, `Checkbox`, `Choice`, `ColorPicker`, `Label`, `Card`, `Header`, `HeaderIconAction`, `StickyHeader`, `List` (with `Item`, `Header`, `Label`, `Value`), `Section` (with `Section.Container` and `SearchContainer`), `Table`, `Button`, `Action`, `EqualActions`, `DirectionPad`, `Drawer`, `KeyValue` moved to Panda.css
 - new `Header` story showing the automatic `EqualActions` wrapping when all children are `Action`s
 - added stitches -> panda migration guide
 
