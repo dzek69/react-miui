@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `Checkbox` checked + disabled has its own (darker) background now, the rule for it never matched
 - `TimePicker` with `withSeconds` no longer overflows
 - `TimePicker` wheels keep the touch momentum of a flick
+- `Modal` overlay color missing
 - `KeyValue` item `onClick` is actually called now, it was never attached to the rendered button
 - `Action.toString()` matches the link form of the component too; the anchor and the button used to be two separate styled components with two different classes, and the selector only pointed at the button one
 - `HeaderBeforeSelector` and `HeaderAfterSelector` are two different selectors now; stitches deduplicated the identical style definitions, so both used to return the very same class

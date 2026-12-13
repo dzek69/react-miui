@@ -75,11 +75,10 @@ const reactMiuiPreset = {
                     "0%": { transform: "scale(0)", opacity: "0.35" },
                     "100%": { transform: "scale(1)", opacity: "0" },
                 },
-                // `rgba(<token>, a)` is not a valid color (the token is a full color, not a channel list), the
-                // declaration gets dropped — same as it always was in the stitches version, so no tint for now
+                // the tokens are full colors, not channel lists, so `rgba(<token>, a)` is not a valid color
                 miuiModalOverlay: {
-                    from: { background: "rgba({colors.background}, 0)" },
-                    to: { background: "rgba({colors.background}, 0.3)" },
+                    from: { background: "color-mix(in srgb, {colors.background} 0%, transparent)" },
+                    to: { background: "color-mix(in srgb, {colors.background} 30%, transparent)" },
                 },
                 miuiModalContainer: {
                     from: { transform: "translateY(30px)", opacity: "0" },

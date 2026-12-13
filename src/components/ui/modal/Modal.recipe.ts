@@ -40,7 +40,7 @@ const modalRecipe = {
 
             "@media (prefers-reduced-motion: reduce)": {
                 animation: "none",
-                background: "rgba({colors.background}, 0.3)",
+                background: "color-mix(in srgb, {colors.background} 30%, transparent)",
             },
         },
         container: {
