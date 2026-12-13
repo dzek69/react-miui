@@ -3,9 +3,8 @@ import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { css } from "../../../styled-system/css";
-import { styled } from "../../../theme";
 import { Header } from "../../layout/header/Header";
-import { Selector, SelectorItemSelector } from "./Selector";
+import { Selector } from "./Selector";
 
 const meta: Meta = {
     title: "Components/UI/Selector",
@@ -64,26 +63,29 @@ const WithinHeader: Story = {
     },
 };
 
-const CustomStyledSelector = styled(Selector, {
-    "backgroundColor": "$blue2",
+// the item is targeted through the class name the component exposes (`SelectorItemSelector`),
+// spelled out here because panda can only extract literal selectors
+const customSelectorClass = css({
+    "backgroundColor": "blue2",
     "borderRadius": "8px",
     "&&": {
-        "--selector-active": "$colors$green1",
+        "--selector-active": "token(colors.green1)",
     },
 
-    [`& ${SelectorItemSelector}`]: {
+    "& .rm-selector__item": {
         fontFamily: "serif",
         fontWeight: "bold",
     },
-}) as typeof Selector;
+});
 
 const CustomStyled: Story = {
     render: (args) => {
         const [current, setCurrent] = useState(args.value ?? "");
 
         return (
-            <CustomStyledSelector
+            <Selector
                 {...args}
+                className={customSelectorClass}
                 value={current}
                 onChange={(value: string) => {
                     setCurrent(value);

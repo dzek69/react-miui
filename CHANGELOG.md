@@ -34,7 +34,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `HeaderIconAction` renders its button with `type="button"`, so it no longer submits a surrounding form
 - `StickyHeader` stories not actually sticking
 ### Dev
-- `Textarea`, `Select`, `TimePicker`, `Checkbox`, `Choice`, `ColorPicker`, `Label`, `Card`, `Header`, `HeaderIconAction`, `StickyHeader`, `List` (with `Item`, `Header`, `Label`, `Value`), `Section` (with `Section.Container` and `SearchContainer`), `Table`, `Button`, `Action`, `EqualActions`, `DirectionPad`, `Drawer`, `KeyValue`, `Line`, `FullLoader`, `PopLoader`, `Message`, `Modal` (with `Modal.RemovePadding`), `ModalButtons`, `Pop` (with `Pop.Option`), `Progress`, `Stats` moved to Panda.css
+- `Textarea`, `Select`, `TimePicker`, `Checkbox`, `Choice`, `ColorPicker`, `Label`, `Card`, `Header`, `HeaderIconAction`, `StickyHeader`, `List` (with `Item`, `Header`, `Label`, `Value`), `Section` (with `Section.Container` and `SearchContainer`), `Table`, `Button`, `Action`, `EqualActions`, `DirectionPad`, `Drawer`, `KeyValue`, `Line`, `FullLoader`, `PopLoader`, `Message`, `Modal` (with `Modal.RemovePadding`), `ModalButtons`, `Pop` (with `Pop.Option`), `Progress`, `Stats`, `Selector` moved to Panda.css
 - new `Header` story showing the automatic `EqualActions` wrapping when all children are `Action`s
 - added stitches -> panda migration guide
 

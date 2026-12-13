@@ -35,6 +35,7 @@ import { modalButtonsRecipe } from "./components/ui/modal/ModalButtons.recipe";
 import { popRecipe } from "./components/ui/pop/Pop.recipe";
 import { progressRecipe } from "./components/ui/progress/Progress.recipe";
 import { statsRecipe } from "./components/ui/stats/Stats.recipe";
+import { selectorRecipe } from "./components/ui/tabs/Selector.recipe";
 import { darkTheme, theme } from "./theme";
 
 // During the stitches -> panda migration the stitches theme stays the single source of truth;
@@ -83,6 +84,14 @@ const reactMiuiPreset = {
                     from: { background: "color-mix(in srgb, {colors.background} 0%, transparent)" },
                     to: { background: "color-mix(in srgb, {colors.background} 30%, transparent)" },
                 },
+                miuiNudgeRight: {
+                    "0%, 100%": { transform: "translateX(0)" },
+                    "50%": { transform: "translateX(3px)" },
+                },
+                miuiNudgeLeft: {
+                    "0%, 100%": { transform: "translateX(0)" },
+                    "50%": { transform: "translateX(-3px)" },
+                },
                 miuiModalContainer: {
                     from: { transform: "translateY(30px)", opacity: "0" },
                     to: { transform: "translateY(0)", opacity: "1" },
@@ -124,6 +133,7 @@ const reactMiuiPreset = {
                 pop: popRecipe,
                 progress: progressRecipe,
                 stats: statsRecipe,
+                selector: selectorRecipe,
             },
         },
     },

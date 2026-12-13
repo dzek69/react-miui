@@ -4,9 +4,10 @@ import { useForwardedRef } from "@bedrock-layout/use-forwarded-ref";
 
 import type { Value } from "../../../types/form";
 
+import { cx } from "../../../styled-system/css";
+import { selector as selectorRecipe } from "../../../styled-system/recipes";
 import { toObjectValue } from "../../../utils";
 import { Item } from "./Item";
-import { Arrow, Root, Wrapper } from "./Selector.styled";
 
 type SelectorProps = {
     values: Array<Value<string>>;
@@ -87,19 +88,21 @@ const Selector = forwardRef<HTMLDivElement, SelectorProps>((props, ref) => {
         return <Item key={ov.value} value={ov} onClick={handleCurrent} active={crr === ov.value} />;
     });
 
-    const multiLineVariant = props.multiLine != null ? { multiLine: props.multiLine } : {};
+    const classes = selectorRecipe(props.multiLine != null ? { multiLine: props.multiLine } : {});
+    const leftClasses = selectorRecipe({ side: "left", ...(showLeft ? { visible: true } : {}) });
+    const rightClasses = selectorRecipe({ side: "right", ...(showRight ? { visible: true } : {}) });
 
     const root = (
-        <Root ref={innerRef} className={props.className} {...multiLineVariant}>{vals}</Root>
+        <div ref={innerRef} className={cx(classes.root, props.className)}>{vals}</div>
     );
 
     if (props.multiLine === false) {
         return (
-            <Wrapper>
-                <Arrow side={"left"} visible={showLeft}>{"‹"}</Arrow>
+            <div className={classes.wrapper}>
+                <div className={leftClasses.arrow}>{"‹"}</div>
                 {root}
-                <Arrow side={"right"} visible={showRight}>{"›"}</Arrow>
-            </Wrapper>
+                <div className={rightClasses.arrow}>{"›"}</div>
+            </div>
         );
     }
 
@@ -107,7 +110,7 @@ const Selector = forwardRef<HTMLDivElement, SelectorProps>((props, ref) => {
 });
 
 Selector.displayName = "Selector";
-Selector.toString = () => Root.toString();
+Selector.toString = () => ".rm-selector__root";
 
 const SelectorItemSelector = Item.toString();
 
