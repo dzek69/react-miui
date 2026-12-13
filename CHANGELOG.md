@@ -40,6 +40,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `Textarea`, `Select`, `TimePicker`, `Checkbox`, `Choice`, `ColorPicker`, `Label`, `Card`, `Header`, `HeaderIconAction`, `StickyHeader`, `List` (with `Item`, `Header`, `Label`, `Value`), `Section` (with `Section.Container` and `SearchContainer`), `Table`, `Button`, `Action`, `EqualActions`, `DirectionPad`, `Drawer`, `KeyValue`, `Line`, `FullLoader`, `PopLoader`, `Message`, `Modal` (with `Modal.RemovePadding`), `ModalButtons`, `Pop` (with `Pop.Option`), `Progress`, `Stats`, `Selector`, `ToolButton`, `Tooltip`, `Gap`, `Spacer`, `Loader` moved to Panda.css
 - new `Header` story showing the automatic `EqualActions` wrapping when all children are `Action`s
 - added stitches -> panda migration guide
+- dev dependencies updated (security audit fixes)
 
 ## [0.39.0-beta.3] - 2026-07-09
 ### Breaking
