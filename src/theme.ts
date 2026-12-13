@@ -15,6 +15,10 @@ const dimensionsPxToRem = (px: number) => pxToRem(px / RATIOS.dimensions);
 const borderPxToRem = (px: number) => pxToRem(px / RATIOS.border);
 const fontPxToRem = (px: number) => pxToRem(px / RATIOS.font);
 
+// The stitches instance below is kept only for consumers that still style their own code with it
+// (`styled`, `css`, `globalCss`, `keyframes`, `getCssText`, `darkTheme`, ...). No component of the
+// library uses it anymore; it goes away together with `@stitches/react` once the consumers moved to
+// panda. The unit converters further down stay.
 const {
     styled,
     css,

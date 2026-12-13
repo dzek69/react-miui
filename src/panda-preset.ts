@@ -28,6 +28,7 @@ import { drawerRecipe } from "./components/ui/drawer/Drawer.recipe";
 import { keyValueRecipe } from "./components/ui/keyValue/KeyValue.recipe";
 import { lineRecipe } from "./components/ui/line/Line.recipe";
 import { fullLoaderRecipe } from "./components/ui/loader/FullLoader.recipe";
+import { loaderRecipe } from "./components/ui/loader/Loader.recipe";
 import { popLoaderRecipe } from "./components/ui/loader/PopLoader.recipe";
 import { messageRecipe } from "./components/ui/message/Message.recipe";
 import { modalRecipe } from "./components/ui/modal/Modal.recipe";
@@ -144,6 +145,7 @@ const reactMiuiPreset = {
                 selector: selectorRecipe,
                 toolbutton: toolButtonRecipe,
                 tooltip: tooltipRecipe,
+                loader: loaderRecipe,
                 gap: gapRecipe,
                 spacer: spacerRecipe,
             },

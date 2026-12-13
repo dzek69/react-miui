@@ -49,8 +49,6 @@ export * from "./components/utils/HandleEsc";
 export * from "./components/utils/If";
 export * from "./components/utils/Spacer";
 
-export * from "./scrollbars.css";
-
 export type { ThemeCSS } from "./theme";
 
 export * from "./theme";

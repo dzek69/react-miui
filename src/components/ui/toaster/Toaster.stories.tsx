@@ -2,9 +2,13 @@ import React from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Div } from "../../native";
+import { css } from "../../../styled-system/css";
 import { Button } from "../button/Button";
 import { toast, useToaster } from "./Toaster";
+
+const tallClass = css({ minHeight: "200px" });
+const rowClass = css({ display: "flex", gap: "8px", minHeight: "200px" });
+const wrapRowClass = css({ display: "flex", gap: "8px", flexWrap: "wrap", minHeight: "200px" });
 
 const docs = [
     "Toast notifications powered by [sonner](https://sonner.emilkowal.ski).",
@@ -62,9 +66,9 @@ const Primary: Story = {
         const handleClick = () => { notify(text || "Lorem ipsum dolor sit amet", time); };
 
         return (
-            <Div css={{ minHeight: 200 }}>
+            <div className={tallClass}>
                 <Button onClick={handleClick}>Show toast</Button>
-            </Div>
+            </div>
         );
     },
 };
@@ -72,14 +76,14 @@ const Primary: Story = {
 const Variants: Story = {
     name: "Variants (success / error / info / warning)",
     render: () => (
-        <Div css={{ display: "flex", gap: 8, flexWrap: "wrap", minHeight: 200 }}>
+        <div className={wrapRowClass}>
             <Button onClick={() => { toast("Default toast"); }}>Default</Button>
             <Button onClick={() => { toast.success("Profile saved"); }}>Success</Button>
             <Button onClick={() => { toast.error("Couldn't save profile"); }}>Error</Button>
             <Button onClick={() => { toast.info("New version available"); }}>Info</Button>
             <Button onClick={() => { toast.warning("Storage almost full"); }}>Warning</Button>
             <Button onClick={() => { toast.message("Plain message"); }}>Message</Button>
-        </Div>
+        </div>
     ),
 };
 
@@ -90,9 +94,9 @@ const WithDescription: Story = {
             toast.success("File uploaded", { description: "report.pdf · 2.3 MB" });
         };
         return (
-            <Div css={{ minHeight: 200 }}>
+            <div className={tallClass}>
                 <Button onClick={handleClick}>Toast with description</Button>
-            </Div>
+            </div>
         );
     },
 };
@@ -107,9 +111,9 @@ const WithAction: Story = {
             });
         };
         return (
-            <Div css={{ minHeight: 200 }}>
+            <div className={tallClass}>
                 <Button onClick={handleClick}>Toast with action</Button>
-            </Div>
+            </div>
         );
     },
 };
@@ -136,9 +140,9 @@ const PromiseBased: Story = {
             });
         };
         return (
-            <Div css={{ minHeight: 200 }}>
+            <div className={tallClass}>
                 <Button onClick={handleClick}>Run promise toast</Button>
-            </Div>
+            </div>
         );
     },
 };
@@ -151,9 +155,9 @@ const Loading: Story = {
             setTimeout(() => { toast.success("All done!", { id }); }, 2000);
         };
         return (
-            <Div css={{ minHeight: 200 }}>
+            <div className={tallClass}>
                 <Button onClick={handleClick}>Show loading</Button>
-            </Div>
+            </div>
         );
     },
 };
@@ -161,11 +165,11 @@ const Loading: Story = {
 const CustomDuration: Story = {
     name: "Custom duration",
     render: () => (
-        <Div css={{ display: "flex", gap: 8, minHeight: 200 }}>
+        <div className={rowClass}>
             <Button onClick={() => { toast("Gone in 1s", { duration: 1000 }); }}>1 second</Button>
             <Button onClick={() => { toast("Sticks 10s", { duration: 10000 }); }}>10 seconds</Button>
             <Button onClick={() => { toast("Sticky", { duration: Infinity }); }}>Sticky</Button>
-        </Div>
+        </div>
     ),
 };
 
@@ -179,10 +183,10 @@ const DismissAll: Story = {
         };
         const handleDismiss = () => { toast.dismiss(); };
         return (
-            <Div css={{ display: "flex", gap: 8, minHeight: 200 }}>
+            <div className={rowClass}>
                 <Button onClick={handleShowThree}>Show three</Button>
                 <Button onClick={handleDismiss}>Dismiss all</Button>
-            </Div>
+            </div>
         );
     },
 };

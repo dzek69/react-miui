@@ -1,7 +1,14 @@
 import React, { forwardRef } from "react";
 
+import { cx } from "../../../styled-system/css";
+import { loader as loaderRecipe } from "../../../styled-system/recipes";
 import { useTailSpin } from "../../../utils";
-import { Div } from "../../native";
+
+// slot class is deterministic (`className` in Loader.recipe.ts), which keeps the selector
+// export a plain string instead of a runtime-generated hash
+const SELECTORS = {
+    root: ".rm-loader__root",
+};
 
 interface Props {
     /**
@@ -44,16 +51,16 @@ const Loader = forwardRef<HTMLDivElement, Props>(({
     }
 
     return (
-        <Div
+        <div
             ref={ref}
-            className={className}
-            css={{ width: size, height: size, backgroundImage: `url('${spinnerBg}')` }}
+            className={cx(loaderRecipe().root, className)}
+            style={{ width: size, height: size, backgroundImage: `url('${spinnerBg}')` }}
         />
     );
 });
 
 Loader.displayName = "Loader";
-Loader.toString = () => Div.toString();
+Loader.toString = () => SELECTORS.root;
 
 export { Loader };
 export type { Props as LoaderProps };

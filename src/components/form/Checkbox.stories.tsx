@@ -3,7 +3,6 @@ import React, { useCallback, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { css } from "../../styled-system/css";
-import { Div } from "../native";
 import { Checkbox } from "./Checkbox";
 
 const meta: Meta = {
@@ -66,17 +65,17 @@ const AllAtOnce: Story = {
 
         return (
             <>
-                <Div>Red (deprecated prop):</Div>
+                <div>Red (deprecated prop):</div>
                 <Checkbox {...args} color={"red"} />
-                <Div>Blue (--color via className):</Div>
+                <div>Blue (--color via className):</div>
                 <Checkbox {...args} className={blueClass} />
-                <Div>Green (--color via className):</Div>
+                <div>Green (--color via className):</div>
                 <Checkbox {...args} className={greenClass} />
-                <Div>Always controlled: (checked: {String(v)})</Div>
+                <div>Always controlled: (checked: {String(v)})</div>
                 <Checkbox {...args} checked={v} onChange={handleToggle} />
-                <Div>Always disabled:</Div>
+                <div>Always disabled:</div>
                 <Checkbox {...args} disabled={true} />
-                <Div>Always read-only:</Div>
+                <div>Always read-only:</div>
                 <Checkbox {...args} readOnly={true} />
             </>
         );
