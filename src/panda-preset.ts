@@ -38,6 +38,8 @@ import { statsRecipe } from "./components/ui/stats/Stats.recipe";
 import { selectorRecipe } from "./components/ui/tabs/Selector.recipe";
 import { toolButtonRecipe } from "./components/ui/toolButton/ToolButton.recipe";
 import { tooltipRecipe } from "./components/ui/tooltip/Tooltip.recipe";
+import { gapRecipe } from "./components/utils/Gap.recipe";
+import { spacerRecipe } from "./components/utils/Spacer.recipe";
 import { darkTheme, theme } from "./theme";
 
 // During the stitches -> panda migration the stitches theme stays the single source of truth;
@@ -142,6 +144,8 @@ const reactMiuiPreset = {
                 selector: selectorRecipe,
                 toolbutton: toolButtonRecipe,
                 tooltip: tooltipRecipe,
+                gap: gapRecipe,
+                spacer: spacerRecipe,
             },
         },
     },

@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `Checkbox` no longer accepts the stitches `css` prop; use `className` (e.g. panda's `css()`) or set the `--color` custom property
 - `Choice`, `ColorPicker`, `Label`, `Action`, `EqualActions`, `Progress`, `Stats`, `ToolButton` no longer accepts the stitches `css` prop; use `className`
 - `Modal.RemovePadding`, `ModalButtons` and `ModalButtons.Button` no longer accept the stitches `css` prop and cannot be wrapped in `styled()` — use `className` (e.g. panda's `css()`); `Modal.RemovePadding` and `ModalButtons` were bare styled `div`s before
+- `Gap` and `Spacer` are regular components now instead of bare styled `div`s; they no longer accept the stitches `css` prop or `as`, and cannot be wrapped in `styled()` — use `className` (e.g. panda's `css()`)
 - `Message` is a regular component now instead of a bare styled `div`; it no longer accepts the stitches `css` prop and cannot be wrapped in `styled()` — use `className` (e.g. panda's `css()`)
 - `Line` is a regular component now instead of a bare styled `hr`; it no longer accepts the stitches `css` prop and cannot be wrapped in `styled()` — use `className` (e.g. panda's `css()`) or `style` for the `--miui-line-size` custom property
 - `Card` is a regular component now instead of a bare styled `div`; it no longer accepts the stitches `css` prop and cannot be wrapped in `styled()` — use `className` (e.g. panda's `css()`)
@@ -35,7 +36,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `HeaderIconAction` renders its button with `type="button"`, so it no longer submits a surrounding form
 - `StickyHeader` stories not actually sticking
 ### Dev
-- `Textarea`, `Select`, `TimePicker`, `Checkbox`, `Choice`, `ColorPicker`, `Label`, `Card`, `Header`, `HeaderIconAction`, `StickyHeader`, `List` (with `Item`, `Header`, `Label`, `Value`), `Section` (with `Section.Container` and `SearchContainer`), `Table`, `Button`, `Action`, `EqualActions`, `DirectionPad`, `Drawer`, `KeyValue`, `Line`, `FullLoader`, `PopLoader`, `Message`, `Modal` (with `Modal.RemovePadding`), `ModalButtons`, `Pop` (with `Pop.Option`), `Progress`, `Stats`, `Selector`, `ToolButton`, `Tooltip` moved to Panda.css
+- `Textarea`, `Select`, `TimePicker`, `Checkbox`, `Choice`, `ColorPicker`, `Label`, `Card`, `Header`, `HeaderIconAction`, `StickyHeader`, `List` (with `Item`, `Header`, `Label`, `Value`), `Section` (with `Section.Container` and `SearchContainer`), `Table`, `Button`, `Action`, `EqualActions`, `DirectionPad`, `Drawer`, `KeyValue`, `Line`, `FullLoader`, `PopLoader`, `Message`, `Modal` (with `Modal.RemovePadding`), `ModalButtons`, `Pop` (with `Pop.Option`), `Progress`, `Stats`, `Selector`, `ToolButton`, `Tooltip`, `Gap`, `Spacer` moved to Panda.css
 - new `Header` story showing the automatic `EqualActions` wrapping when all children are `Action`s
 - added stitches -> panda migration guide
 
