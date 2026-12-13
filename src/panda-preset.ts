@@ -30,6 +30,8 @@ import { lineRecipe } from "./components/ui/line/Line.recipe";
 import { fullLoaderRecipe } from "./components/ui/loader/FullLoader.recipe";
 import { popLoaderRecipe } from "./components/ui/loader/PopLoader.recipe";
 import { messageRecipe } from "./components/ui/message/Message.recipe";
+import { modalRecipe } from "./components/ui/modal/Modal.recipe";
+import { modalButtonsRecipe } from "./components/ui/modal/ModalButtons.recipe";
 import { darkTheme, theme } from "./theme";
 
 // During the stitches -> panda migration the stitches theme stays the single source of truth;
@@ -73,6 +75,16 @@ const reactMiuiPreset = {
                     "0%": { transform: "scale(0)", opacity: "0.35" },
                     "100%": { transform: "scale(1)", opacity: "0" },
                 },
+                // `rgba(<token>, a)` is not a valid color (the token is a full color, not a channel list), the
+                // declaration gets dropped — same as it always was in the stitches version, so no tint for now
+                miuiModalOverlay: {
+                    from: { background: "rgba({colors.background}, 0)" },
+                    to: { background: "rgba({colors.background}, 0.3)" },
+                },
+                miuiModalContainer: {
+                    from: { transform: "translateY(30px)", opacity: "0" },
+                    to: { transform: "translateY(0)", opacity: "1" },
+                },
             },
             slotRecipes: {
                 toggle: toggleRecipe,
@@ -105,6 +117,8 @@ const reactMiuiPreset = {
                 fullloader: fullLoaderRecipe,
                 poploader: popLoaderRecipe,
                 message: messageRecipe,
+                modal: modalRecipe,
+                modalbuttons: modalButtonsRecipe,
             },
         },
     },

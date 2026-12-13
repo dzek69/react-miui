@@ -3,14 +3,19 @@ import { createPortal } from "react-dom";
 
 import { useForwardedRef } from "@bedrock-layout/use-forwarded-ref";
 
-import type { ThemeCSS } from "../../../theme";
-
+import { cx } from "../../../styled-system/css";
+import { modal as modalRecipe } from "../../../styled-system/recipes";
 import { fnWithProps } from "../../../types/fnWithProps";
 import { HandleEsc } from "../../utils/HandleEsc";
-import { ContainerStyled, NEGATIVE_PADDING, OverlayStyled, RemovePadding, TitleStyled } from "./Modal.styled";
+import { RemovePadding, RemovePaddingSelector } from "./RemovePadding";
 
-type OverlayProps = React.ComponentProps<typeof OverlayStyled>;
-type ContainerProps = React.ComponentProps<typeof ContainerStyled>;
+// slot classes are deterministic (`className` in Modal.recipe.ts), which keeps the selector
+// exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    overlay: ".rm-modal__overlay",
+    container: ".rm-modal__container",
+    title: ".rm-modal__title",
+};
 
 const FOCUSABLE_SELECTOR = [
     "a[href]",
@@ -37,8 +42,8 @@ interface Props extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
     portal?: boolean | HTMLElement;
     children: React.ReactNode;
 
-    position?: OverlayProps["position"];
-    full?: ContainerProps["full"];
+    position?: "bottom" | undefined;
+    full?: boolean | undefined;
 }
 
 // @TODO proper docs + buttons
@@ -155,7 +160,13 @@ const ModalBase = forwardRef<HTMLDivElement, Props>(({
         };
     }, [isOpen, isRendered, containerRef]);
 
-    const titleElem = title ? <TitleStyled id={titleId}>{title}</TitleStyled> : null;
+    const classes = modalRecipe({
+        ...(isClosing ? { isClosing } : {}),
+        ...(position != null ? { position } : {}),
+        ...(full ? { full } : {}),
+    });
+
+    const titleElem = title ? <h2 className={classes.title} id={titleId}>{title}</h2> : null;
 
     const handleOverlayClick = useCallback((e: React.MouseEvent) => {
         if (e.target !== e.currentTarget) {
@@ -183,62 +194,41 @@ const ModalBase = forwardRef<HTMLDivElement, Props>(({
         return null;
     }
 
-    const overlayVariants: Pick<OverlayProps, "isClosing" | "position"> = {};
-    if (isClosing) {
-        overlayVariants.isClosing = true;
-    }
-    if (position != null) {
-        overlayVariants.position = position;
-    }
-
-    const containerVariants: Pick<ContainerProps, "isClosing" | "full"> = {};
-    if (isClosing) {
-        containerVariants.isClosing = true;
-    }
-    if (full != null) {
-        containerVariants.full = full;
-    }
-
     const childrenCount = React.Children.count(children);
 
     const chld = React.Children.map(children, (child, index) => {
-        if (React.isValidElement(child) && child.type === RemovePadding) {
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment,@typescript-eslint/no-unsafe-member-access
-            const css: ThemeCSS = { ...(child.props.css ?? {}) };
-            if (index === 0 && titleElem == null) {
-                css.marginTop = NEGATIVE_PADDING;
-            }
-            if (index === childrenCount - 1) {
-                css.marginBottom = NEGATIVE_PADDING;
-            }
+        if (React.isValidElement<{ className?: string }>(child) && child.type === RemovePadding) {
+            const edges = modalRecipe({
+                ...(index === 0 && titleElem == null ? { removeTop: true } : {}),
+                ...(index === childrenCount - 1 ? { removeBottom: true } : {}),
+            });
 
-            return React.cloneElement(child, { css });
+            return React.cloneElement(child, { className: cx(child.props.className, edges.removePadding) });
         }
         return child;
     });
 
     const tree = (
-        <OverlayStyled
-            {...overlayVariants}
+        <div
+            className={classes.overlay}
             onClick={handleOverlayClick}
             ref={overlayRef}
             onAnimationEnd={handleAnimationEnd}
         >
             {closeOnEsc ? <HandleEsc onPress={onClose} /> : null}
-            <ContainerStyled
+            <div
                 role={"dialog"}
                 aria-modal={true}
                 aria-labelledby={titleElem ? titleId : undefined}
                 tabIndex={-1}
-                className={className}
-                {...containerVariants}
+                className={cx(classes.container, className)}
                 ref={containerRef}
                 {...rest}
             >
                 {titleElem}
                 {chld}
-            </ContainerStyled>
-        </OverlayStyled>
+            </div>
+        </div>
     );
 
     if (portal) {
@@ -254,10 +244,10 @@ ModalBase.displayName = "Modal";
 const Modal = fnWithProps(ModalBase, {
     RemovePadding,
 });
-Modal.toString = () => OverlayStyled.toString();
+Modal.toString = () => SELECTORS.overlay;
 
-const ModalContainerSelector = ContainerStyled.toString();
-const ModalTitleSelector = TitleStyled.toString();
-const ModalRemovePaddingSelector = RemovePadding.toString();
+const ModalContainerSelector = SELECTORS.container;
+const ModalTitleSelector = SELECTORS.title;
+const ModalRemovePaddingSelector = RemovePaddingSelector;
 
 export { Modal, ModalContainerSelector, ModalTitleSelector, ModalRemovePaddingSelector };

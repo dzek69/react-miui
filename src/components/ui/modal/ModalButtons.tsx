@@ -1,38 +1,30 @@
 import React, { forwardRef } from "react";
 
-import { useForwardedRef } from "@bedrock-layout/use-forwarded-ref";
-
+import { cx } from "../../../styled-system/css";
+import { modalbuttons as modalButtonsRecipe } from "../../../styled-system/recipes";
 import { fnWithProps } from "../../../types/fnWithProps";
-import { useRipple } from "../../../utils/useRipple";
-import { Container, StyledButton } from "./ModalButtons.styled";
+import { ModalButton } from "./ModalButton";
 
-type ButtonProps = React.ComponentProps<typeof StyledButton>;
+type ModalButtonsProps = React.ComponentPropsWithoutRef<"div">;
 
-const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
-    const { children, onPointerDown, onKeyDown, ...rest } = props;
-    const innerRef = useForwardedRef(ref);
-    const ripple = useRipple({ ref: innerRef, onPointerDown, onKeyDown });
+// slot class is deterministic (`className` in ModalButtons.recipe.ts), which keeps the selector
+// export a plain string instead of a runtime-generated hash
+const ModalButtonsSelector = ".rm-modalbuttons__root";
 
-    return (
-        <StyledButton
-            ref={innerRef}
-            onPointerDown={ripple.onPointerDown}
-            onKeyDown={ripple.onKeyDown}
-            {...rest}
-        >
-            {children}
-            {ripple.ripples}
-        </StyledButton>
-    );
+const ModalButtonsBase = forwardRef<HTMLDivElement, ModalButtonsProps>(({ className, ...rest }, ref) => {
+    const classes = modalButtonsRecipe();
+
+    return <div {...rest} className={cx(classes.root, className)} ref={ref} />;
 });
 
-Button.displayName = "ModalButtons.Button";
-Button.toString = () => StyledButton.toString();
+ModalButtonsBase.displayName = "ModalButtons";
+ModalButtonsBase.toString = () => ModalButtonsSelector;
 
-const ModalButtons = fnWithProps(Container, {
-    Button,
+const ModalButtons = fnWithProps(ModalButtonsBase, {
+    Button: ModalButton,
 });
 
 export {
     ModalButtons,
 };
+export type { ModalButtonsProps };
