@@ -1,6 +1,6 @@
 {
   "name": "react-miui",
-  "version": "0.39.0-beta.3+",
+  "version": "0.39.0",
   "author": "Jacek Nowacki",
   "license": "MIT",
   "scripts": {

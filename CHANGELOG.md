@@ -3,7 +3,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [EZEZ Changelog](https://ezez.dev/guidelines/changelog/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-## [UNRELEASED]
+## [0.39.0] - 2026-12-13
 ### Breaking
 - `Checkbox` no longer accepts the stitches `css` prop; use `className` (e.g. panda's `css()`) or set the `--color` custom property
 - `Choice`, `ColorPicker`, `Label`, `Action`, `EqualActions`, `Progress`, `Stats`, `ToolButton` no longer accepts the stitches `css` prop; use `className`
@@ -36,16 +36,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `Header` applies its `background-clip: padding-box` now; the `background` shorthand used to reset it back to `border-box` (no visible difference with the default opaque border)
 - `HeaderIconAction` renders its button with `type="button"`, so it no longer submits a surrounding form
 - `StickyHeader` stories not actually sticking
+- setting up Panda.css or importing global css is now required
 ### Dev
 - `Textarea`, `Select`, `TimePicker`, `Checkbox`, `Choice`, `ColorPicker`, `Label`, `Card`, `Header`, `HeaderIconAction`, `StickyHeader`, `List` (with `Item`, `Header`, `Label`, `Value`), `Section` (with `Section.Container` and `SearchContainer`), `Table`, `Button`, `Action`, `EqualActions`, `DirectionPad`, `Drawer`, `KeyValue`, `Line`, `FullLoader`, `PopLoader`, `Message`, `Modal` (with `Modal.RemovePadding`), `ModalButtons`, `Pop` (with `Pop.Option`), `Progress`, `Stats`, `Selector`, `ToolButton`, `Tooltip`, `Gap`, `Spacer`, `Loader` moved to Panda.css
 - new `Header` story showing the automatic `EqualActions` wrapping when all children are `Action`s
 - added stitches -> panda migration guide
 - dev dependencies updated (security audit fixes)
-
-## [0.39.0-beta.3] - 2026-07-09
-### Breaking
-- setting up Panda.css or importing global css is now required
-### Dev
 - `Input` and `Toggle` components moved to Panda.css
 
 ## [0.38.0] - 2026-07-07
