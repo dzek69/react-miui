@@ -2,12 +2,23 @@ import React, { forwardRef } from "react";
 
 import { cap, scale } from "@ezez/utils";
 
-import type { ThemeCSS } from "../../../theme";
-
+import { cx } from "../../../styled-system/css";
+import { progress as progressRecipe } from "../../../styled-system/recipes";
 import { fnWithProps } from "../../../types/fnWithProps";
-import { Background, Container, Value } from "./Progress.styled";
 
-type ProgressProps = React.ComponentProps<typeof Container> & {
+// slot classes are deterministic (`className` in Progress.recipe.ts), which keeps the selector
+// exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    root: ".rm-progress__root",
+    background: ".rm-progress__background",
+    value: ".rm-progress__value",
+};
+
+type ProgressProps = React.ComponentPropsWithoutRef<"div"> & {
+    /**
+     * Makes the progress bar thicker.
+     */
+    size?: "big" | undefined;
     /**
      * The value of the progress bar. If used alone, it's the percentage value of the progress bar.
      */
@@ -40,7 +51,7 @@ type Selectors = {
  */
 const ProgressBase = forwardRef<HTMLDivElement, ProgressProps>((props, ref) => {
     // eslint-disable-next-line @typescript-eslint/no-magic-numbers
-    const { value, valueFrom, scaleFrom = 0, scaleTo = 100, ...rest } = props;
+    const { value, valueFrom, scaleFrom = 0, scaleTo = 100, size, className, ...rest } = props;
 
     const from = cap(valueFrom ?? scaleFrom, scaleTo, scaleFrom);
     const to = cap(value ?? scaleFrom, scaleTo, scaleFrom);
@@ -56,16 +67,21 @@ const ProgressBase = forwardRef<HTMLDivElement, ProgressProps>((props, ref) => {
     // eslint-disable-next-line @typescript-eslint/no-magic-numbers
     const isZeroWidth = from >= to || percFrom === 100 || percTo === 100;
 
-    const css: ThemeCSS = {
+    const classes = progressRecipe({
+        ...(size ? { size } : {}),
+        ...(isZeroWidth ? { zero: true } : {}),
+    });
+
+    const valueStyle = {
         right: `${percTo}%`,
         left: `${percFrom}%`,
     };
 
     return (
-        <Container ref={ref} {...rest}>
-            <Background />
-            <Value css={css} zero={isZeroWidth} />
-        </Container>
+        <div ref={ref} className={cx(classes.root, className)} {...rest}>
+            <div className={classes.background} />
+            <div className={classes.value} style={valueStyle} />
+        </div>
     );
 });
 
@@ -79,18 +95,18 @@ const Progress = fnWithProps<typeof ProgressBase, Selectors>(ProgressBase, {
         /**
          * @deprecated use ProgressBackgroundSelector instead
          */
-        background: Background.toString(),
+        background: SELECTORS.background,
         /**
          * @deprecated use ProgressValueSelector instead
          */
-        value: Value.toString(),
+        value: SELECTORS.value,
     },
 });
 
-Progress.toString = () => Container.toString();
+Progress.toString = () => SELECTORS.root;
 
-const ProgressBackgroundSelector = Background.toString();
-const ProgressValueSelector = Value.toString();
+const ProgressBackgroundSelector = SELECTORS.background;
+const ProgressValueSelector = SELECTORS.value;
 
 export { Progress, type ProgressProps, ProgressBackgroundSelector, ProgressValueSelector };
 

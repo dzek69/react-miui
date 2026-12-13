@@ -33,6 +33,7 @@ import { messageRecipe } from "./components/ui/message/Message.recipe";
 import { modalRecipe } from "./components/ui/modal/Modal.recipe";
 import { modalButtonsRecipe } from "./components/ui/modal/ModalButtons.recipe";
 import { popRecipe } from "./components/ui/pop/Pop.recipe";
+import { progressRecipe } from "./components/ui/progress/Progress.recipe";
 import { darkTheme, theme } from "./theme";
 
 // During the stitches -> panda migration the stitches theme stays the single source of truth;
@@ -120,6 +121,7 @@ const reactMiuiPreset = {
                 modal: modalRecipe,
                 modalbuttons: modalButtonsRecipe,
                 pop: popRecipe,
+                progress: progressRecipe,
             },
         },
     },

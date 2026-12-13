@@ -2,7 +2,7 @@ import React from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { styled } from "../../../theme";
+import { css } from "../../../styled-system/css";
 import { Progress } from "./Progress";
 
 const meta: Meta = {
@@ -21,21 +21,20 @@ type Story = StoryObj<typeof Progress>;
 
 const Primary: Story = {};
 
-const CustomProgress = styled(Progress, {
+// the value bar is targeted through the class name the component exposes (`ProgressValueSelector`),
+// spelled out here because panda can only extract literal selectors
+const customProgressClass = css({
     "--value-background-color":
         "linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff)",
 
-    [`& ${Progress.selectors.value}`]: {
+    "& .rm-progress__value": {
         borderWidth: 0,
     },
 });
 
 const CustomizedColors: Story = {
     render: (args) => {
-        return (
-            // @ts-expect-error bad types from storybook
-            <CustomProgress {...args} />
-        );
+        return <Progress {...args} className={customProgressClass} />;
     },
 };
 
