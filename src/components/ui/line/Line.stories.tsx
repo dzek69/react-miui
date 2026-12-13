@@ -30,7 +30,8 @@ const Primary: Story = {
 
         const lineSize = (args as ExtraArgs)["--miui-line-size"];
         const props = omit(args as ExtraArgs, ["--miui-line-size"]);
-        return <Line {...props} css={{ "--miui-line-size": lineSize }} />;
+        const style: React.CSSProperties & LineSizeObject = { "--miui-line-size": lineSize };
+        return <Line {...props} style={style} />;
     },
 };
 
