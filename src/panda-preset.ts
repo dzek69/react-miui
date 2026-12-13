@@ -37,6 +37,7 @@ import { progressRecipe } from "./components/ui/progress/Progress.recipe";
 import { statsRecipe } from "./components/ui/stats/Stats.recipe";
 import { selectorRecipe } from "./components/ui/tabs/Selector.recipe";
 import { toolButtonRecipe } from "./components/ui/toolButton/ToolButton.recipe";
+import { tooltipRecipe } from "./components/ui/tooltip/Tooltip.recipe";
 import { darkTheme, theme } from "./theme";
 
 // During the stitches -> panda migration the stitches theme stays the single source of truth;
@@ -84,6 +85,10 @@ const reactMiuiPreset = {
                 miuiModalOverlay: {
                     from: { background: "color-mix(in srgb, {colors.background} 0%, transparent)" },
                     to: { background: "color-mix(in srgb, {colors.background} 30%, transparent)" },
+                },
+                miuiTooltipFadeIn: {
+                    from: { opacity: "0", transform: "scale(0.96)" },
+                    to: { opacity: "1", transform: "scale(1)" },
                 },
                 miuiNudgeRight: {
                     "0%, 100%": { transform: "translateX(0)" },
@@ -136,6 +141,7 @@ const reactMiuiPreset = {
                 stats: statsRecipe,
                 selector: selectorRecipe,
                 toolbutton: toolButtonRecipe,
+                tooltip: tooltipRecipe,
             },
         },
     },

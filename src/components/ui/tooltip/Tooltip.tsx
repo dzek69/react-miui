@@ -2,7 +2,14 @@ import React, { forwardRef } from "react";
 
 import * as RadixTooltip from "@radix-ui/react-tooltip";
 
-import { StyledArrow, StyledContent } from "./Tooltip.styled";
+import { cx } from "../../../styled-system/css";
+import { tooltip as tooltipRecipe } from "../../../styled-system/recipes";
+
+// slot classes are deterministic (`className` in Tooltip.recipe.ts), which keeps the selector
+// exports plain strings instead of runtime-generated hashes
+const SELECTORS = {
+    content: ".rm-tooltip__content",
+};
 
 type Side = "top" | "right" | "bottom" | "left";
 type Align = "start" | "center" | "end";
@@ -158,34 +165,36 @@ const Tooltip = forwardRef<HTMLDivElement, TooltipProps>((props, ref) => {
     if (onOpenChange !== undefined) { rootProps.onOpenChange = onOpenChange; }
     if (delayDuration !== undefined) { rootProps.delayDuration = delayDuration; }
 
+    const classes = tooltipRecipe();
+
     return (
         <RadixTooltip.Root {...rootProps}>
             <RadixTooltip.Trigger asChild={true}>
                 {children}
             </RadixTooltip.Trigger>
             <RadixTooltip.Portal>
-                <StyledContent
+                <RadixTooltip.Content
                     ref={ref}
                     side={side}
                     sideOffset={sideOffset}
                     align={align}
                     alignOffset={alignOffset}
                     avoidCollisions={avoidCollisions}
-                    className={className}
+                    className={cx(classes.content, className)}
                 >
                     {content}
                     {/* eslint-disable-next-line react/jsx-no-leaked-render */}
-                    {arrow && <StyledArrow width={10} height={5} />}
-                </StyledContent>
+                    {arrow && <RadixTooltip.Arrow className={classes.arrow} width={10} height={5} />}
+                </RadixTooltip.Content>
             </RadixTooltip.Portal>
         </RadixTooltip.Root>
     );
 });
 
 Tooltip.displayName = "Tooltip";
-Tooltip.toString = () => StyledContent.toString();
+Tooltip.toString = () => SELECTORS.content;
 
-const TooltipContentSelector = StyledContent.toString();
+const TooltipContentSelector = SELECTORS.content;
 
 export {
     Tooltip,
