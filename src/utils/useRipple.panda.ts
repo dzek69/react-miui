@@ -1,5 +1,5 @@
-// panda-format port of useRipple.styled.ts (rippleHostStyles), for spreading into recipes.
-// The stitches version stays until every ripple host is migrated.
+// Ripple host styles in panda format, for spreading into recipes (port of the former stitches
+// `useRipple.styled.ts`).
 //
 // The keyframes live in the panda preset (`theme.extend.keyframes.miuiRipple`) — panda has no
 // runtime `keyframes()`, animations must be declared in the config.
